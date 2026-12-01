@@ -29,11 +29,15 @@ class CRUDDetection(CRUDBase[Detection]):
         self,
         session: Session,
         detection_set_id: int,
+        offset: int = 0,
+        limit: int = 100,
     ) -> list[Detection]:
         statement = (
             select(Detection)
             .where(Detection.detection_set_id == detection_set_id)
-            .order_by(Detection.frame)
+            .order_by(Detection.frame, Detection.id)
+            .offset(offset)
+            .limit(limit)
         )
         return list(session.scalars(statement).all())
 
@@ -50,11 +54,14 @@ class CRUDDetection(CRUDBase[Detection]):
         return list(session.scalars(statement).all())
 
 
+
 class CRUDTrackingResult(CRUDBase[TrackingResult]):
     def get_by_experiment(
         self,
         session: Session,
         experiment_id: int,
+        offset: int = 0,
+        limit: int = 100,
     ) -> list[TrackingResult]:
         statement = (
             select(TrackingResult)
@@ -64,6 +71,8 @@ class CRUDTrackingResult(CRUDBase[TrackingResult]):
                 TrackingResult.frame,
                 TrackingResult.track_id,
             )
+            .offset(offset)
+            .limit(limit)
         )
         return list(session.scalars(statement).all())
 
@@ -71,11 +80,15 @@ class CRUDTrackingResult(CRUDBase[TrackingResult]):
         self,
         session: Session,
         sequence_id: int,
+        offset: int = 0,
+        limit: int = 100,
     ) -> list[TrackingResult]:
         statement = (
             select(TrackingResult)
             .where(TrackingResult.sequence_id == sequence_id)
             .order_by(TrackingResult.frame, TrackingResult.track_id)
+            .offset(offset)
+            .limit(limit)
         )
         return list(session.scalars(statement).all())
 
@@ -84,6 +97,8 @@ class CRUDTrackingResult(CRUDBase[TrackingResult]):
         session: Session,
         experiment_id: int,
         track_id: int,
+        offset: int = 0,
+        limit: int = 100,
     ) -> list[TrackingResult]:
         statement = (
             select(TrackingResult)
@@ -92,8 +107,11 @@ class CRUDTrackingResult(CRUDBase[TrackingResult]):
                 TrackingResult.track_id == track_id,
             )
             .order_by(TrackingResult.frame)
+            .offset(offset)
+            .limit(limit)
         )
         return list(session.scalars(statement).all())
+
 
 
 detection_set = CRUDDetectionSet(DetectionSet)

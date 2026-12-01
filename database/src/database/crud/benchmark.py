@@ -23,11 +23,14 @@ class CRUDBenchmarkTracker(CRUDBase[BenchmarkTracker]):
         self,
         session: Session,
         name: str,
+        offset: int = 0,
+        limit: int = 100,
     ) -> list[BenchmarkTracker]:
         statement = (
             select(BenchmarkTracker)
             .where(BenchmarkTracker.name == name)
             .order_by(BenchmarkTracker.id)
+            .offset(offset).limit(limit)
         )
         return list(session.scalars(statement).all())
 
@@ -37,6 +40,8 @@ class CRUDBenchmarkResult(CRUDBase[BenchmarkResult]):
         self,
         session: Session,
         benchmark_tracker_id: int,
+        offset: int = 0,
+        limit: int = 100,
     ) -> list[BenchmarkResult]:
         statement = (
             select(BenchmarkResult)
@@ -49,13 +54,17 @@ class CRUDBenchmarkResult(CRUDBase[BenchmarkResult]):
                 BenchmarkResult.dataset_name,
                 BenchmarkResult.metric_name,
             )
+            .offset(offset).limit(limit)
         )
         return list(session.scalars(statement).all())
+
 
     def get_by_benchmark(
         self,
         session: Session,
         benchmark_name: str,
+        offset: int = 0,
+        limit: int = 100,
     ) -> list[BenchmarkResult]:
         statement = (
             select(BenchmarkResult)
@@ -64,13 +73,17 @@ class CRUDBenchmarkResult(CRUDBase[BenchmarkResult]):
                 BenchmarkResult.dataset_name,
                 BenchmarkResult.metric_name,
             )
+            .offset(offset).limit(limit)
         )
         return list(session.scalars(statement).all())
+
 
     def get_by_dataset(
         self,
         session: Session,
         dataset_name: str,
+        offset: int = 0,
+        limit: int = 100,
     ) -> list[BenchmarkResult]:
         statement = (
             select(BenchmarkResult)
@@ -79,13 +92,17 @@ class CRUDBenchmarkResult(CRUDBase[BenchmarkResult]):
                 BenchmarkResult.benchmark_name,
                 BenchmarkResult.metric_name,
             )
+            .offset(offset).limit(limit)
         )
         return list(session.scalars(statement).all())
+
 
     def get_by_metric(
         self,
         session: Session,
         metric_name: str,
+        offset: int = 0,
+        limit: int = 100,
     ) -> list[BenchmarkResult]:
         statement = (
             select(BenchmarkResult)
@@ -94,6 +111,7 @@ class CRUDBenchmarkResult(CRUDBase[BenchmarkResult]):
                 BenchmarkResult.benchmark_name,
                 BenchmarkResult.dataset_name,
             )
+            .offset(offset).limit(limit)
         )
         return list(session.scalars(statement).all())
 

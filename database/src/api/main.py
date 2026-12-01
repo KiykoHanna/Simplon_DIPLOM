@@ -3,7 +3,17 @@ from fastapi import FastAPI
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
-from api.routers import annotations, datasets, sequences
+from api.routers import (
+    annotations,
+    datasets,
+    detections,
+    experiments,
+    sequences,
+    tracking_results,
+    trackers,
+    evaluations,
+    benchmarks,
+)
 
 from database.connection import engine
 
@@ -20,6 +30,12 @@ app = FastAPI(
 app.include_router(annotations.router)
 app.include_router(datasets.router)
 app.include_router(sequences.router)
+app.include_router(detections.router)
+app.include_router(tracking_results.router)
+app.include_router(experiments.router)
+app.include_router(trackers.router)
+app.include_router(evaluations.router)
+app.include_router(benchmarks.router)
 
 # Endpoints ---
 @app.get("/health", tags=["Health"])
