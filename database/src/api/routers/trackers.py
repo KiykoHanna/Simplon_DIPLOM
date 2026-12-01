@@ -2,11 +2,11 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from api.dependencies import get_db
+from api.dependencies import get_db, get_current_user
 from api.schemas.tracker import TrackerResponse
 from database.crud.experiment import tracker
 
-router = APIRouter(tags=["Trackers"])
+router = APIRouter(tags=["Trackers"],  dependencies=[Depends(get_current_user)],)
 
 
 @router.get(

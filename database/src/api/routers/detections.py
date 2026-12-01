@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from api.dependencies import get_db
+from api.dependencies import get_db, get_current_user
 from api.schemas.detection import (
     DetectionResponse,
     DetectionSetResponse,
@@ -9,7 +9,7 @@ from api.schemas.detection import (
 from database.crud import detection, detection_set, sequence
 
 
-router = APIRouter(tags=["Detections"])
+router = APIRouter(tags=["Detections"], dependencies=[Depends(get_current_user)])
 
 
 @router.get(

@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from api.dependencies import get_db
+from api.dependencies import get_db, get_current_user
 from api.schemas.annotation import AnnotationResponse
 from database.crud import annotation, sequence
 
@@ -9,6 +9,7 @@ from database.crud import annotation, sequence
 router = APIRouter(
     prefix="/annotations",
     tags=["Annotations"],
+    dependencies=[Depends(get_current_user)],
 )
 
 

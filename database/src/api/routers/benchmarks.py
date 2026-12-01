@@ -2,7 +2,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from api.dependencies import get_db
+from api.dependencies import get_db, get_current_user
 from api.schemas.benchmark_tracker import BenchmarkTrackerResponse
 from api.schemas.benchmark_result import BenchmarkResultResponse
 from database.crud.benchmark import (
@@ -10,7 +10,7 @@ from database.crud.benchmark import (
     benchmark_result,
 )
 
-router = APIRouter(tags=["Benchmarks"])
+router = APIRouter(tags=["Benchmarks"], dependencies=[Depends(get_current_user)],)
 
 
 @router.get(

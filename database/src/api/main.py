@@ -13,6 +13,7 @@ from api.routers import (
     trackers,
     evaluations,
     benchmarks,
+    auth
 )
 
 from database.connection import engine
@@ -36,6 +37,8 @@ app.include_router(experiments.router)
 app.include_router(trackers.router)
 app.include_router(evaluations.router)
 app.include_router(benchmarks.router)
+app.include_router(auth.router)
+
 
 # Endpoints ---
 @app.get("/health", tags=["Health"])
