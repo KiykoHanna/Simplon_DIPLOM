@@ -18,6 +18,8 @@ def test_all_expected_tables_are_registered() -> None:
         "evaluation_runs",
         "evaluation_metrics",
         "benchmark_results",
+        "benchmark_trackers",
+        "users",
     }
 
     assert set(Base.metadata.tables) == expected_tables

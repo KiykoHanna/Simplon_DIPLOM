@@ -1,10 +1,26 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import (
+    APIRouter,
+    Depends,
+    HTTPException,
+    Request,
+    status,
+)
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from api.dependencies import get_db
-from api.schemas.user import UserCreate, UserLogin, UserResponse, TokenResponse
-from api.security import hash_password, verify_password, create_access_token
+from api.limiter import limiter
+from api.schemas.user import (
+    UserCreate,
+    UserLogin,
+    UserResponse,
+    TokenResponse,
+)
+from api.security import (
+    hash_password,
+    verify_password,
+    create_access_token,
+)
 from database.crud.user import user
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -15,7 +31,9 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
     response_model=UserResponse,
     status_code=status.HTTP_201_CREATED,
 )
+@limiter.limit("5/minute")
 def register_user(
+    request: Request,
     user_data: UserCreate,
     db: Session = Depends(get_db),
 ):
@@ -54,7 +72,9 @@ def register_user(
 
 
 @router.post("/login", response_model=TokenResponse)
+@limiter.limit("5/minute")
 def login_user(
+    request: Request,
     credentials: UserLogin,
     db: Session = Depends(get_db),
 ):
