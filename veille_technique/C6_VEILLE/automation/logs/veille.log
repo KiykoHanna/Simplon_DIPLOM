@@ -1,0 +1,65 @@
+2026-12-01 15:09:34 | INFO |   Publications reçues : 50
+2026-12-01 15:09:34 | INFO |   Publications reçues : 50
+2026-12-01 15:09:35 | INFO |   Publications reçues : 50
+2026-12-01 15:09:35 | INFO |   Publications reçues : 10
+2026-12-01 15:09:35 | INFO | 
+Rapport enregistré : D:\Programmation\Formation_Simplon\Simplon_DIPLOM\veille_technique\C6_VEILLE\rapports\veille_2026-12-01.md
+2026-12-01 15:09:35 | INFO | Collecte terminée : 160 publications reçues
+2026-12-01 15:09:35 | INFO | Publications pertinentes : 145
+2026-12-01 15:13:01 | INFO | Début de la veille automatisée
+2026-12-01 15:13:01 | INFO |   Publications reçues : 50
+2026-12-01 15:13:01 | INFO |   Publications reçues : 50
+2026-12-01 15:13:01 | INFO |   Publications reçues : 50
+2026-12-01 15:13:02 | INFO |   Publications reçues : 10
+2026-12-01 15:13:02 | INFO | 
+Rapport enregistré : D:\Programmation\Formation_Simplon\Simplon_DIPLOM\veille_technique\C6_VEILLE\rapports\veille_2026-12-01.md
+2026-12-01 15:13:02 | INFO | Nouvelles publications enregistrées : 145
+2026-12-01 15:13:02 | INFO | Publications reçues : 160
+2026-12-01 15:13:02 | INFO | Publications pertinentes : 145
+2026-12-01 15:13:02 | INFO | Nouvelles publications : 145
+2026-12-01 15:13:02 | INFO | Fin de la veille automatisée
+2026-12-02 10:18:46 | INFO | Début de la veille automatisée
+2026-12-02 10:18:47 | ERROR |   Erreur réseau : 403 Client Error: Forbidden for url: https://export.arxiv.org/api/query?search_query=all:%22multi-object+tracking%22&start=0&max_results=50&sortBy=submittedDate&sortOrder=descending
+2026-12-02 10:18:47 | ERROR |   Erreur réseau : 403 Client Error: Forbidden for url: https://export.arxiv.org/api/query?search_query=all:%22visual+object+tracking%22&start=0&max_results=50&sortBy=submittedDate&sortOrder=descending
+2026-12-02 10:18:47 | ERROR |   Erreur réseau : 403 Client Error: Forbidden for url: https://export.arxiv.org/api/query?search_query=all:%22trajectory+prediction%22+OR+all:%22motion+prediction%22&start=0&max_results=50&sortBy=submittedDate&sortOrder=descending
+2026-12-02 10:18:47 | INFO |   Publications reçues : 10
+2026-12-02 10:18:47 | INFO | Publications à analyser : 0
+2026-12-02 10:18:47 | INFO | Aucune nouvelle publication pertinente
+2026-12-02 10:18:47 | INFO | Publications reçues : 10
+2026-12-02 10:18:47 | INFO | Publications pertinentes : 1
+2026-12-02 10:18:47 | INFO | Nouvelles publications : 0
+2026-12-02 10:18:47 | INFO | Fin de la veille automatisée
+2026-12-02 10:41:00 | INFO | Début de la veille automatisée
+2026-12-02 10:41:00 | ERROR |   Erreur réseau : 403 Client Error: Forbidden for url: https://export.arxiv.org/api/query?search_query=all%3A%22multi-object+tracking%22&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending
+2026-12-02 10:41:04 | ERROR |   Erreur réseau : 403 Client Error: Forbidden for url: https://export.arxiv.org/api/query?search_query=all%3A%22visual+object+tracking%22&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending
+2026-12-02 10:41:07 | ERROR |   Erreur réseau : 403 Client Error: Forbidden for url: https://export.arxiv.org/api/query?search_query=all%3A%22trajectory+prediction%22+OR+all%3A%22motion+prediction%22&start=0&max_results=10&sortBy=submittedDate&sortOrder=descending
+2026-12-02 10:41:07 | INFO |   Publications reçues : 10
+2026-12-02 10:41:07 | INFO | Publications reçues : 10
+2026-12-02 10:41:07 | INFO | Publications pertinentes : 1
+2026-12-02 10:41:07 | INFO | Nouvelles publications : 0
+2026-12-02 10:41:07 | INFO | Aucune analyse réussie pendant cette exécution
+2026-12-02 10:41:07 | INFO | Fin de la veille automatisée
+2026-12-02 11:19:04 | INFO | Analyse Ollama terminée : Direction-Aware Kinematics-Conditioned Graph Hypernetwork for Human Trajectory P
+2026-12-02 11:20:03 | INFO | Analyse Ollama terminée : CRISP: Skeleton-Aware Conformal Regions for Reliable Human Motion Prediction
+2026-12-02 11:21:06 | INFO | Analyse Ollama terminée : Hamilton-Jacobi Networks: Unifying Conserved-Quantity Discovery and Symplectic T
+2026-12-02 11:22:21 | INFO | Analyse Ollama terminée : Flow2Act: Learning to Act through Geometrically Grounded Motion Anticipation
+2026-12-02 11:23:40 | INFO | Analyse Ollama terminée : Where to Search? Generative Search Center Prediction Enhancing Visual Object Tra
+2026-12-02 11:24:44 | INFO | Analyse Ollama terminée : Robust vessel trajectory prediction under long missing gaps
+2026-12-02 11:26:09 | INFO | Analyse Ollama terminée : Semantic-Skeleton: Canonizing Quadruped Skeletons for Cross-Skeletal Pose Foreca
+2026-12-02 11:27:12 | INFO | Analyse Ollama terminée : PARMA: PARallel Memory Arbitration Policies for SAM-Based Visual Object Tracking
+2026-12-02 11:29:50 | INFO | Analyse Ollama terminée : Direction-Aware Kinematics-Conditioned Graph Hypernetwork for Human Trajectory P
+2026-12-02 11:32:02 | INFO | Analyse Ollama terminée : CRISP: Skeleton-Aware Conformal Regions for Reliable Human Motion Prediction
+2026-12-02 11:33:41 | INFO | Analyse Ollama terminée : Hamilton-Jacobi Networks: Unifying Conserved-Quantity Discovery and Symplectic T
+2026-12-02 11:35:04 | INFO | Analyse Ollama terminée : Flow2Act: Learning to Act through Geometrically Grounded Motion Anticipation
+2026-12-02 11:36:30 | INFO | Analyse Ollama terminée : Where to Search? Generative Search Center Prediction Enhancing Visual Object Tra
+2026-12-02 11:37:55 | INFO | Analyse Ollama terminée : Robust vessel trajectory prediction under long missing gaps
+2026-12-02 11:39:31 | INFO | Analyse Ollama terminée : Semantic-Skeleton: Canonizing Quadruped Skeletons for Cross-Skeletal Pose Foreca
+2026-12-02 11:40:47 | INFO | Analyse Ollama terminée : PARMA: PARallel Memory Arbitration Policies for SAM-Based Visual Object Tracking
+2026-12-02 11:55:53 | INFO | Chargement du flux MOT...
+2026-12-02 11:56:00 | INFO | Chargement du flux RGPD...
+2026-12-02 13:20:01 | INFO | Analyse Ollama terminée : Direction-Aware Kinematics-Conditioned Graph Hypernetwork for Human Trajectory P
+2026-12-02 13:21:15 | INFO | Analyse Ollama terminée : CRISP: Skeleton-Aware Conformal Regions for Reliable Human Motion Prediction
+2026-12-02 13:22:33 | INFO | Analyse Ollama terminée : Hamilton-Jacobi Networks: Unifying Conserved-Quantity Discovery and Symplectic T
+2026-12-02 13:24:03 | INFO | Analyse Ollama terminée : Flow2Act: Learning to Act through Geometrically Grounded Motion Anticipation
+2026-12-02 13:25:41 | INFO | Analyse Ollama terminée : Where to Search? Generative Search Center Prediction Enhancing Visual Object Tra
+2026-12-02 15:40:43 | ERROR | Erreur analyse CNIL : IA en contexte de soins : accompagner le bon usage avec le guide CNIL et HAS - HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=180)
