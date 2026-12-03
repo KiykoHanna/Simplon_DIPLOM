@@ -35,6 +35,7 @@ packages = ["src/database", "src/api"]
 
 [dependency-groups]
 dev = [
+    "eralchemy2>=1.4.1",
     "sphinx>=9.1.1",
     "sphinx-rtd-theme>=3.1.0",
 ]

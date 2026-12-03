@@ -83,3 +83,13 @@ du serveur PostgreSQL de développement.
 
 L'accès à PostgreSQL en environnement de développement reste
 configuré séparément de l'environnement de test.
+
+Schéma relationnel
+------------------
+
+Le schéma relationnel de la base de données DIPLOME
+est disponible sur dbdiagram.io.
+
+Consulter le schéma interactif :
+`Schéma relationnel de la base de données DIPLOME
+<https://dbdiagram.io/d/Schema-relationnel-de-la-base-de-donnees-KIYKO-Trakers-6b11346c0fc18105d070b0ee>`_.

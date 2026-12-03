@@ -1,0 +1,165 @@
+Table benchmark_trackers {
+  id INTEGER [pk, not null]
+  source_key VARCHAR(200) [not null, unique]
+  name VARCHAR(100) [not null]
+  family VARCHAR(100)
+  description TEXT
+  repository_url VARCHAR(1000)
+  source_metadata JSONB
+}
+
+Table datasets {
+  id INTEGER [pk, not null]
+  name VARCHAR(100) [not null, unique]
+  source VARCHAR(255) [not null]
+  version VARCHAR(50)
+  license VARCHAR(100)
+  format VARCHAR(30) [not null]
+}
+
+Table trackers {
+  id INTEGER [pk, not null]
+  name VARCHAR(100) [not null]
+  family VARCHAR(100)
+  version VARCHAR(50)
+  description VARCHAR
+  repository_url VARCHAR(500)
+  supports_reid BOOLEAN [not null]
+}
+
+Table users {
+  id INTEGER [pk, not null]
+  username VARCHAR(100) [not null, unique]
+  email VARCHAR(255) [not null, unique]
+  hashed_password VARCHAR(255) [not null]
+  is_active BOOLEAN [not null]
+  is_admin BOOLEAN [not null]
+  created_at DATETIME [not null]
+}
+
+Table benchmark_results {
+  id INTEGER [pk, not null]
+  benchmark_tracker_id INTEGER [not null]
+  benchmark_name VARCHAR(100) [not null]
+  dataset_name VARCHAR(100) [not null]
+  metric_name VARCHAR(50) [not null]
+  metric_value FLOAT
+  rank INTEGER
+  source_url VARCHAR(1000)
+  scraped_at DATETIME [not null]
+  raw_data JSONB
+}
+
+Table dataset_classes {
+  id INTEGER [pk, not null]
+  dataset_id INTEGER [not null]
+  class_id INTEGER [not null]
+  name VARCHAR(100) [not null]
+}
+
+Table sequences {
+  id INTEGER [pk, not null]
+  dataset_id INTEGER [not null]
+  name VARCHAR(100) [not null]
+  fps FLOAT
+  frame_count INTEGER
+  width INTEGER
+  height INTEGER
+  description VARCHAR(500)
+  image_url VARCHAR(1000)
+}
+
+Table annotations {
+  id INTEGER [pk, not null]
+  sequence_id INTEGER [not null]
+  frame INTEGER [not null]
+  track_id INTEGER [not null]
+  bbox_left FLOAT [not null]
+  bbox_top FLOAT [not null]
+  bbox_width FLOAT [not null]
+  bbox_height FLOAT [not null]
+  class_id INTEGER
+  mark BOOLEAN
+  visibility FLOAT
+}
+
+Table detection_sets {
+  id INTEGER [pk, not null]
+  sequence_id INTEGER [not null]
+  source VARCHAR(100) [not null]
+  detector_name VARCHAR(100)
+  created_at DATETIME [not null]
+}
+
+Table experiments {
+  id INTEGER [pk, not null]
+  tracker_id INTEGER [not null]
+  dataset_id INTEGER [not null]
+  sequence_id INTEGER
+  name VARCHAR(150) [not null]
+  config JSONB [not null]
+  code_version VARCHAR(100)
+  started_at DATETIME
+  status VARCHAR(30) [not null]
+  source VARCHAR(30) [not null]
+  source_document_id VARCHAR(50)
+  source_experiment_id VARCHAR(100)
+  created_at DATETIME [not null]
+}
+
+Table detections {
+  id INTEGER [pk, not null]
+  detection_set_id INTEGER [not null]
+  frame INTEGER [not null]
+  bbox_left FLOAT [not null]
+  bbox_top FLOAT [not null]
+  bbox_width FLOAT [not null]
+  bbox_height FLOAT [not null]
+  confidence FLOAT
+  class_id INTEGER
+}
+
+Table evaluation_runs {
+  id INTEGER [pk, not null]
+  experiment_id INTEGER [not null]
+  evaluator VARCHAR(100) [not null]
+  evaluator_version VARCHAR(50)
+  protocol VARCHAR(100)
+  created_at DATETIME [not null]
+  status VARCHAR(30) [not null]
+}
+
+Table tracking_results {
+  id INTEGER [pk, not null]
+  experiment_id INTEGER [not null]
+  sequence_id INTEGER [not null]
+  frame INTEGER [not null]
+  track_id INTEGER [not null]
+  bbox_left FLOAT [not null]
+  bbox_top FLOAT [not null]
+  bbox_width FLOAT [not null]
+  bbox_height FLOAT [not null]
+  confidence FLOAT
+  class_id INTEGER
+}
+
+Table evaluation_metrics {
+  id INTEGER [pk, not null]
+  evaluation_run_id INTEGER [not null]
+  metric_name VARCHAR(50) [not null]
+  metric_value FLOAT [not null]
+}
+
+Ref: benchmark_results.benchmark_tracker_id > benchmark_trackers.id
+Ref: dataset_classes.dataset_id > datasets.id
+Ref: sequences.dataset_id > datasets.id
+Ref: annotations.sequence_id > sequences.id
+Ref: detection_sets.sequence_id > sequences.id
+Ref: experiments.tracker_id > trackers.id
+Ref: experiments.dataset_id > datasets.id
+Ref: experiments.sequence_id >? sequences.id
+Ref: detections.detection_set_id > detection_sets.id
+Ref: evaluation_runs.experiment_id > experiments.id
+Ref: tracking_results.experiment_id > experiments.id
+Ref: tracking_results.sequence_id > sequences.id
+Ref: evaluation_metrics.evaluation_run_id > evaluation_runs.id
