@@ -1,50 +1,114 @@
-# C7 – Benchmark des méthodes et solutions existantes
+# C7 — Benchmark des modèles de prédiction de trajectoires
 
 ## 1. Présentation
 
-Ce répertoire regroupe les travaux de benchmark réalisés dans le cadre du sujet A3 :
+Ce dossier présente la démarche de benchmark réalisée dans le cadre du projet A3 :
 
-« Analyse temporelle des trajectoires d’objets dans les flux vidéo par l’intelligence artificielle : suivi multi-objets, extraction de caractéristiques spatio-temporelles et prédiction de mouvement ».
+**« Analyse temporelle des trajectoires d’objets dans les flux vidéo par l’intelligence artificielle : suivi multi-objets, extraction de caractéristiques spatio-temporelles et prédiction de mouvement ».**
 
-L'objectif est d'étudier et de comparer les méthodes existantes afin d'identifier les approches pertinentes pour le projet.
+L'objectif du C7 est d'identifier et de comparer des modèles d'intelligence artificielle existants capables d'exploiter les trajectoires observées pour analyser le mouvement et prédire les positions futures des objets.
 
-## 2. Organisation du répertoire
+Le benchmark prend en compte les performances, la compatibilité des données, les ressources nécessaires, la reproductibilité et les possibilités d'intégration.
+
+## 2. Organisation du dossier
 
 ```text
 C7_BENCHMARK/
-├── documentation/
-│   ├── methodologie_benchmark.md
-│   ├── criteres_evaluation.md
-│   └── synthese_benchmark.md
-├── benchmarks/
-│   ├── suivi_multi_objets.md
-│   ├── caracteristiques_spatio_temporelles.md
-│   └── prediction_mouvement.md
-└── README.md
+│
+├── README.md
+│
+├── 01_expression_besoin.md
+│
+├── 02_methodologie_benchmark.md
+│
+├── 03_protocole_experimental.md
+│
+├── 04_resultats_benchmark.md
+│
+├── 05_recommandations.md
+│
+├── fiches_modeles/
+│   ├── agentformer.md
+│   ├── singulartrajectory.md
+│   ├── mtp_stg.md
+│   └── kalman_baseline.md
+│
+└── annexes/
+    ├── architecture_donnees.md
+    └── metriques_evaluation.md
 ```
 
-## 3. Contenu des documents
+## 3. Documents principaux
 
-### Documentation
+| Document | Contenu |
+|---|---|
+| `01_expression_besoin.md` | Définition du besoin fonctionnel et du périmètre |
+| `02_methodologie_benchmark.md` | Critères et méthode de comparaison |
+| `03_protocole_experimental.md` | Étapes de préparation, d'exécution et d'évaluation |
+| `04_resultats_benchmark.md` | Résultats expérimentaux et analyse comparative |
+| `05_recommandations.md` | Sélection finale et recommandations |
 
-- `methodologie_benchmark.md` : présente la démarche générale et les étapes du benchmark.
-- `criteres_evaluation.md` : définit les critères et les métriques d'évaluation.
-- `synthese_benchmark.md` : regroupe les conclusions des trois axes et leur exploitation pour C8.
+## 4. Fiches des modèles
 
-### Benchmarks techniques
+| Fiche | Description |
+|---|---|
+| `agentformer.md` | Transformer pour la prédiction temporelle et les interactions entre agents |
+| `singulartrajectory.md` | Modèle de diffusion pour la prédiction de trajectoires multimodales |
+| `mtp_stg.md` | Approche fondée sur un graphe spatio-temporel, étudiée sur le plan documentaire |
+| `kalman_baseline.md` | Méthode classique déjà intégrée au tracker VIDETICS |
 
-- `suivi_multi_objets.md` : étude comparative des méthodes de suivi multi-objets.
-- `caracteristiques_spatio_temporelles.md` : étude des méthodes d'extraction et d'analyse des caractéristiques spatio-temporelles.
-- `prediction_mouvement.md` : étude des méthodes de prédiction des déplacements et des trajectoires futures.
+AgentFormer et SingularTrajectory sont les candidats principaux prévus pour le benchmark expérimental.
 
-## 4. Articulation avec les autres compétences
+MTP-STG est conservé comme référence exploratoire, car la reproductibilité de son implémentation n'a pas été établie.
 
-Les publications et informations identifiées dans le cadre de C6 constituent une source pour les études comparatives de C7.
+Le filtre de Kalman constitue un baseline existant. Il ne nécessite ni nouvelle implémentation ni expérience indépendante.
 
-Les résultats du benchmark permettent ensuite de justifier les choix de méthodes, de paramètres et de solutions techniques dans le cadre de C8.
+## 5. Annexes
 
-## 5. État d'avancement
+- `architecture_donnees.md` : sources de données, construction des trajectoires et scénarios expérimentaux.
+- `metriques_evaluation.md` : définition des métriques ADE, FDE, minADE_K et minFDE_K, ainsi que des indicateurs de performance.
 
-Les documents méthodologiques et les structures d'analyse sont définis.
+## 6. Démarche générale
 
-Les tableaux comparatifs, les résultats expérimentaux et les conclusions techniques seront complétés à partir des publications scientifiques étudiées et des expérimentations documentées.
+Le benchmark suit la démarche suivante :
+
+1. Définir le besoin fonctionnel.
+2. Identifier les modèles existants.
+3. Étudier leurs caractéristiques et leurs contraintes.
+4. Préparer les trajectoires à partir des annotations GT.
+5. Évaluer les modèles sur un protocole commun.
+6. Réaliser une évaluation complémentaire à partir des trajectoires du tracker VIDETICS.
+7. Comparer les résultats et formaliser les recommandations.
+
+## 7. Sources de données
+
+L'étude s'appuie sur les jeux de données présents dans la base PostgreSQL du projet :
+
+- DanceTrack ;
+- KITTI Tracking ;
+- MOT17 ;
+- MOT20 ;
+- VisDrone-MOT.
+
+Les statistiques détaillées sont présentées dans `annexes/architecture_donnees.md`. Elles correspondent à l'état de la base observé le 16 novembre 2026.
+
+Deux sources de trajectoires sont distinguées :
+- les annotations de référence (*Ground Truth*) ;
+- les résultats du tracker VIDETICS.
+
+## 8. Principe de comparaison
+
+Le benchmark distingue deux scénarios :
+
+- **Scénario A :** prédiction à partir des trajectoires GT, afin d'évaluer les capacités intrinsèques des modèles.
+- **Scénario B :** prédiction à partir des trajectoires du tracker, afin d'étudier leur robustesse face aux imperfections du suivi.
+
+Les métriques principales sont ADE et FDE. Les métriques multimodales et les indicateurs de performance d'exécution seront ajoutés lorsque cela est pertinent.
+
+## 9. État d'avancement
+
+Les documents de cadrage, les fiches documentaires des modèles, le protocole et les annexes méthodologiques constituent la base du benchmark.
+
+Les expérimentations, les mesures comparatives et les recommandations définitives restent à réaliser et à documenter.
+
+Les résultats ne seront considérés comme validés qu'après leur obtention et leur analyse dans l'environnement expérimental du projet.
