@@ -5,19 +5,24 @@ requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.20.1",
     "beautifulsoup4>=4.15.0",
+    "email-validator>=2.4.0",
     "fastapi>=0.163.1",
     "gdown>=6.4.2",
+    "httpx>=0.29.0",
     "huggingface-hub>=2.3.0",
     "loguru>=0.7.3",
     "pandas>=3.0.6",
     "psycopg[binary]>=3.3.6",
+    "pwdlib[argon2]>=0.4.2",
     "pyarrow>=26.0.0",
     "pydantic-settings>=2.16.0",
+    "pyjwt>=2.15.1",
     "pymongo>=4.20.0",
     "pyspark>=4.2.0",
     "pytest>=9.1.1",
     "remotezip>=0.12.6",
     "requests>=2.34.2",
+    "slowapi>=0.1.10",
     "sqlalchemy>=2.1.5",
     "uvicorn[standard]>=0.54.0",
 ]
@@ -27,3 +32,10 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/database", "src/api"]
+
+[dependency-groups]
+dev = [
+    "eralchemy2>=1.4.1",
+    "sphinx>=9.1.1",
+    "sphinx-rtd-theme>=3.1.0",
+]

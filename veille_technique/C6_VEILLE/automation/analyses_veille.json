@@ -1,0 +1,514 @@
+[
+  {
+    "title": "Direction-Aware Kinematics-Conditioned Graph Hypernetwork for Human Trajectory Prediction",
+    "link": "https://arxiv.org/abs/2611.41838v1",
+    "abstract": "Accurate human trajectory prediction requires modeling not only where pedestrians are, but also how they are moving relative to one another. Existing graph-based methods often rely on geometric proximity or learned attention, which can produce interaction structures weakly tied to physical motion cues. We propose a kinematics-conditioned graph hypernetwork for trajectory prediction, where inter-agent messages are generated from relative motion features such as velocity, alignment, directionality, and time-to-closest-approach. This allows the model to capture anisotropic and context-dependent interactions while maintaining sparse, motion-grounded connectivity. The proposed framework supports both deterministic and probabilistic prediction and reduces unnecessary message passing without sacrificing accuracy. Experiments on widely used trajectory prediction benchmarks show that our approach improves over representative graph-based baselines and remains competitive with stronger recent attention- and transformer-style models, while offering stable sparsification and lower computational overhead. Code will be made publicly available.",
+    "topics": [
+      "Motion Prediction"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication propose une méthode de prédiction de trajectoire humaine qui prend en compte non seulement la position des personnes, mais aussi leur mouvement par rapport aux autres. Elle utilise des caractéristiques de mouvement telles que la vitesse, l'alignement, la direction et le temps de la prochaine approche.",
+      "resume_ru": "Эта публикация предлагает метод предсказания траектории человека, который учитывает не только положение людей, но и их движение по отношению к другим. Она использует характеристики движения, такие как скорость, симметрия, направление и время до ближайшей встречи.",
+      "pertinence": 4,
+      "justification": "La publication propose une méthode de prédiction de trajectoire qui prend en compte des caractéristiques de mouvement, ce qui la lie directement aux axes Extraction de caractéristiques spatio-temporelles et Prédiction de mouvement. Cependant, elle ne concerne pas le Suivi multi-objets, car elle ne traite pas de plusieurs objets dans une vidéo.",
+      "apports": "La méthode propose une approche de prédiction de trajectoire qui utilise des caractéristiques de mouvement pour générer des messages inter-agent, ce qui permet de capturer des interactions anisotropes et dépendantes du contexte tout en conservant une connectivité sparsée et basée sur le mouvement.",
+      "limites": "La publication ne traite pas de plusieurs objets dans une vidéo, ce qui limite sa contribution au Suivi multi-objets.",
+      "axes_a3": [
+        "Extraction de caractéristiques spatio-temporelles",
+        "Prédiction de mouvement"
+      ],
+      "mots_cles": [
+        "prédiction de trajectoire",
+        "mouvement",
+        "interaction",
+        "géométrie",
+        "attention",
+        "hyperréseau",
+        "graphique",
+        "mouvement relatif",
+        "mouvement anisotrope"
+      ]
+    }
+  },
+  {
+    "title": "CRISP: Skeleton-Aware Conformal Regions for Reliable Human Motion Prediction",
+    "link": "https://arxiv.org/abs/2611.41122v1",
+    "abstract": "Human motion prediction supports risk-aware decision-making in safety-critical applications such as human-robot collaboration. However, existing methods primarily emphasize predictive accuracy or motion diversity, neither of which can provide statistically guaranteed uncertainty bounds for assessing prediction reliability and mitigating potential risks. In this paper, we propose CRISP, a model-agnostic conformal prediction framework for uncertainty quantification in 3D human motion forecasting. This formulation transforms a pretrained motion predictor into a calibrated set-valued predictor, yielding compact prediction regions for the entire future motion without retraining. Under the stated assumptions, the resulting regions provide a finite-sample guarantee of simultaneous coverage across all body joints and future time steps. Spatially, we integrate skeletal topology priors with empirical prediction errors to construct geometry-aware uncertainty regions that capture inter-joint dependencies and reduce conservatism. Temporally, we employ copula-based calibration to exploit dependencies across forecasting horizons and jointly calibrate prediction regions without specifying a parametric error distribution. Experiments on four datasets demonstrate that CRISP achieves empirical joint coverage close to the target level while producing more compact prediction regions than representative conformal prediction baselines.",
+    "topics": [
+      "Motion Prediction"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication propose une méthode CRISP pour prédire le mouvement humain avec des bornes de confiance statistiques, ce qui permet de minimiser les risques dans des applications critiques comme la collaboration entre humains et robots.",
+      "resume_ru": "Эта публикация предлагает метод CRISP для предсказания движения человека с вероятностными границами, что позволяет минимизировать риски в критических приложениях, таких как сотрудничество между людьми и роботами.",
+      "pertinence": 4,
+      "justification": "La publication propose une méthode de prédiction de mouvement avec des bornes de confiance statistiques, ce qui est pertinent pour l'axe Prédiction de mouvement. Cependant, elle ne concerne pas directement les axes Suivi multi-objets et Extraction de caractéristiques spatio-temporelles.",
+      "apports": "Contribution technique clairement pertinente pour l'axe Prédiction de mouvement. La méthode CRISP transforme un prédicteur de mouvement pré-entraîné en un prédicteur de région set-valuée calibré, ce qui permet de fournir des bornes de confiance pour le mouvement futur.",
+      "limites": "La méthode ne concerne pas directement les axes Suivi multi-objets et Extraction de caractéristiques spatio-temporelles. Elle ne fournit pas de détails sur la détection et le suivi de plusieurs objets.",
+      "axes_a3": [
+        "Prédiction de mouvement"
+      ],
+      "mots_cles": [
+        "prédiction de mouvement",
+        "conformal prediction",
+        "motion forecasting",
+        "human motion prediction",
+        "calibrated set-valued predictor"
+      ]
+    }
+  },
+  {
+    "title": "Hamilton-Jacobi Networks: Unifying Conserved-Quantity Discovery and Symplectic Trajectory Prediction",
+    "link": "https://arxiv.org/abs/2611.40029v1",
+    "abstract": "Hamilton-Jacobi theory unifies two objectives of learning Hamiltonian dynamics, symplectic prediction and conserved-quantity discovery: it seeks a time-dependent canonical transformation that carries every state of a trajectory to the same conserved quantities and whose inverse recovers the state at any time. Learning the dynamics thus becomes representation learning. For autonomous Hamiltonian systems with complete flow, such a transformation exists, integrable or not, as a single globally defined map that neural networks can parameterise. Our Hamilton-Jacobi Network parameterises this map and its inverse as encoder and decoder, canonical and exactly invertible by construction, as the theory requires, and is trained to predict each trajectory segment from one observation. We prove that, on the training data, its prediction loss vanishes precisely when its latents are each segment's conserved quantities, a tie that a two-way bound, up to local constants, extends to any loss and segment. Prediction and discovery thus become one objective, prescribing no form for the conserved quantities. A time-independent canonical map of latents, their frame, provably leaves predictions unchanged. At the training energies of an oscillator, a pendulum and non-integrable Hénon-Heiles, most unseen trajectories' frame-free latents vary in rms by less than one training-noise vector. In the frame that training settles on, they are operationally interpretable: low-degree polynomials, fit at time zero, recover the energy (cross-validated $R^2 \\geq 0.944$) and, in the integrable systems, the initial phase's circle coordinates ($R^2 > 0.99$), and approximately reproduce their response to time shifts (median errors: energy $\\leq 5.2\\%$, phase rate $\\lesssim 1.3\\%$).",
+    "topics": [
+      "Motion Prediction"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication met en avant la théorie de Hamilton-Jacobi pour unifier la découverte des quantités conservées et la prédiction symplectique des trajectoires. Elle propose une méthode basée sur un réseau de Hamilton-Jacobi qui paramètre une transformation canonique et son inverse pour prédire les segments de trajectoire.",
+      "resume_ru": "Эта публикация затрагивает теорию Ха́ммеля-Я́коби для объединения открытия консервативных величин и предсказания симплектических траекторий. Она предложила метод, основанный на сети Ха́ммеля-Я́коби, которая параметризует каноническую трансформацию и её обратную трансформацию для предсказания отрезков траектории.",
+      "pertinence": 4,
+      "justification": "La publication discute de la théorie de Hamilton-Jacobi et de ses applications en matière de prédiction de trajectoire. Bien que le titre mentionne la prédiction de trajectoire, le contenu traite principalement de la théorie et de sa mise en œuvre, ce qui n'est pas directement lié au suivi multi-objets ou à l'extraction de caractéristiques spatio-temporelles. Cependant, la méthode proposée peut être utile pour l'analyse de trajectoires, ce qui la situe dans le cadre du prédiction de mouvement.",
+      "apports": "La publication propose une méthode basée sur la théorie de Hamilton-Jacobi pour prédire les trajectoires, ce qui peut être utile pour l'analyse de trajectoires multi-objets. La méthode utilise une transformation canonique et son inverse, ce qui peut être associé à l'extraction de caractéristiques spatio-temporelles.",
+      "limites": "La publication ne fournit pas de détails sur la manière dont la méthode est appliquée au suivi multi-objets ou à l'extraction de caractéristiques spatio-temporelles. Elle ne présente pas de résultats expérimentaux pour valider la méthode.",
+      "axes_a3": [
+        "Prédiction de mouvement"
+      ],
+      "mots_cles": [
+        "Hamilton-Jacobi theory",
+        "Hamiltonian dynamics",
+        "symplectic prediction",
+        "conserved quantities",
+        "neural networks",
+        "canonical transformation",
+        "trajectory prediction"
+      ]
+    }
+  },
+  {
+    "title": "Flow2Act: Learning to Act through Geometrically Grounded Motion Anticipation",
+    "link": "https://arxiv.org/abs/2611.39834v1",
+    "abstract": "Successful manipulation requires understanding scene geometry and anticipating how scene points will move during interaction. Action imitation supervises robot commands, but does not explicitly shape the vision-language-action (VLA) model's representations of these spatial and temporal relationships. We present Flow2Act, a framework that uses geometrically grounded motion anticipation to condition action generation. Within a pretrained VLA, learnable future queries integrate current visual features with sparse observations from previous replanning steps. A frozen geometry teacher grounds the visual features via distillation, while paired 2D trajectories and relative-scale 3D displacement targets supervise the queries to anticipate where current scene anchors will move over the action horizon. The same query representations condition the native action generator through their layer-wise key-value states, providing a shared pathway for motion prediction and control. At deployment, Flow2Act uses only RGB observations, robot states, and decision history, without teacher networks and dense prediction heads. Evaluations across four pretrained VLA backbones and three simulation benchmarks show aggregate success gains over the corresponding base policies, complemented by experiments on six real-world manipulation tasks.",
+    "topics": [
+      "Motion Prediction"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication propose une méthode appelée Flow2Act pour anticiper les mouvements dans des scènes de manipulation, basée sur la géométrie des mouvements. Elle utilise un modèle pré-entraîné pour prédire les mouvements futurs en intégrant des informations visuelles actuelles avec des observations limitées du passé. Le modèle conditionne les mouvements générés à travers leurs états clé et valeur, ce qui permet une prédiction et un contrôle des mouvements partagés.",
+      "resume_ru": "Эта публикация предложила метод под названием Flow2Act для предсказания движений в сценах манипуляции, основанный на геометрии движений. Он использует предварительно обученный модель для предсказания будущих движений, интегрируя текущие визуальные данные с ограниченными наблюдениями из прошлого. Модель условно генерирует движения через их ключевые и значение состояния, что позволяет совместить предсказание и управление движениями.",
+      "pertinence": 3,
+      "justification": "La publication est principalement centrée sur la prédiction de mouvements, ce qui la situe dans l'axe de la Prédiction de mouvement. Cependant, elle utilise des techniques de géométrie et de prévision qui peuvent être associées à l'axe Extraction de caractéristiques spatio-temporelles. Elle ne contribue pas directement au Suivi multi-objets, mais son approche peut être utile pour améliorer la précision des prédictions.",
+      "apports": "Contributions techniques réelles incluent l'utilisation de géométrie pour conditionner les mouvements générés et l'utilisation d'un modèle pré-entraîné pour intégrer des observations limitées du passé.",
+      "limites": "La publication ne fournit pas de détails sur la précision des prédictions ou sur la capacité du modèle à suivre plusieurs objets simultanément. Il n'est pas clair si le modèle peut gérer des scènes complexes avec de nombreux objets.",
+      "axes_a3": [
+        "Prédiction de mouvement"
+      ],
+      "mots_cles": [
+        "Flow2Act",
+        "prévision de mouvements",
+        "géométrie des mouvements",
+        "vision-langage-action (VLA)",
+        "prévision de trajectoire",
+        "prédiction de mouvement futur"
+      ]
+    }
+  },
+  {
+    "title": "Where to Search? Generative Search Center Prediction Enhancing Visual Object Tracking Under Fast Motion",
+    "link": "https://arxiv.org/abs/2611.38586v1",
+    "abstract": "Existing single-object trackers commonly rely on a local motion assumption, restricting target search to a fixed-size region centered at the previously estimated target position. While effective under moderate motion, this strategy becomes unreliable under fast target motion, as large inter-frame displacements may cause the target to move beyond the predefined search region. To address this limitation, we propose WhereTrack, a plug-and-play framework that dynamically generates and selects search centers to improve tracker robustness under fast motion. Specifically, WhereTrack first employs a trajectory-conditioned flow matching model to generate multiple candidate search centers, capturing diverse hypotheses of future target locations. Furthermore, a reinforcement learning-based policy integrates visual and motion features to select the most promising search center from these candidates. To address the scarcity of fast-motion sequences in existing tracking benchmarks, we introduce the Fast Motion Dataset (FMD), comprising 178 video sequences across 48 object categories, of which 81.5% exhibit fast target motion. Extensive experiments with 8 representative trackers across 6 benchmarks demonstrate that WhereTrack consistently improves tracking performance, achieving AUC improvements of up to 7.28% without requiring modifications or fine-tuning of the original trackers.",
+    "topics": [
+      "Multi-Object Tracking"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication propose une méthode de suivi multi-objets où les centres de recherche sont générés dynamiquement en fonction des trajectoires des objets, ce qui améliore la robustesse des trackers face aux mouvements rapides. Elle introduit également un nouveau jeu de données de mouvement rapide.",
+      "resume_ru": "Эта публикация предлагает метод мультиобъектного следования, где центры поиска генерируются динамически в соответствии с траекториями объектов, что улучшает устойчивость трекеров перед быстрыми движениями. Она также вводит новый набор данных быстрых движений.",
+      "pertinence": 4,
+      "justification": "La publication contribue clairement au suivi multi-objets en proposant une méthode qui génère dynamiquement des centres de recherche en fonction des trajectoires des objets, ce qui améliore la robustesse des trackers face aux mouvements rapides. Cependant, elle ne concerne pas directement l'extraction de caractéristiques spatio-temporelles ou la prédiction de mouvement.",
+      "apports": "La publication propose une méthode de suivi multi-objets où les centres de recherche sont générés dynamiquement en fonction des trajectoires des objets, ce qui améliore la robustesse des trackers face aux mouvements rapides. Elle introduit également un nouveau jeu de données de mouvement rapide.",
+      "limites": "La publication ne fournit pas de détails sur l'implémentation technique des centres de recherche générés dynamiquement, ce qui nécessiterait une analyse plus approfondie pour déterminer sa pertinence.",
+      "axes_a3": [
+        "Suivi multi-objets",
+        "Prédiction de mouvement"
+      ],
+      "mots_cles": [
+        "Suivi multi-objets",
+        "Generative Search Center",
+        "Fast Motion Dataset",
+        "Reinforcement Learning",
+        "Trajectoires",
+        "Mouvements rapides"
+      ]
+    }
+  },
+  {
+    "title": "Robust vessel trajectory prediction under long missing gaps",
+    "link": "https://arxiv.org/abs/2611.37036v1",
+    "abstract": "Automatic Identification System (AIS) streams often contain long consecutive missing gaps that break trajectory continuity and complicate vessel trajectory prediction. Existing missing-aware models leave these gaps unfilled, using techniques such as padding or attention masking, but their performance deteriorates as observations become sparse. In contrast, imputation-aware models fill missing gaps and incorporate imputation indicators, alleviating data scarcity but risking error propagation when imputed observations attend to one another across extended gaps. To address these challenges, this study proposes the Dynamic Imputation-Discounting Attention Mask Network (DIDAM-Net) for AIS trajectory prediction. DIDAM-Net learns a soft attention mask from missing-value patterns and contextual information to adaptively down-weight unreliable imputed observations, allowing them to provide auxiliary information without dominating prediction. By preserving trajectory continuity while limiting the influence of imputation errors, DIDAM-Net improves prediction accuracy under consecutive missing gaps. Experiments on real-world AIS data demonstrate that DIDAM-Net consistently reduces prediction errors and maintains robust performance under severe data sparsity and across different imputation schemes.",
+    "topics": [
+      "Motion Prediction"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication propose une méthode pour prédire les trajectoires des navires malgré des lacunes prolongées dans les données AIS, en utilisant un réseau de neurones avec des métaux d'imputation et de réduction d'influence. Elle améliore la précision des prédictions en conservant la continuité des trajectoires.",
+      "resume_ru": "Эта работа предлагает метод для предсказания траекторий судов в условиях длительных пропусков данных AIS, используя нейронную сеть с мета-металями и схемами имплементации. Она улучшает точность предсказаний, сохраняя продолжительность траекторий.",
+      "pertinence": 4,
+      "justification": "La publication propose une méthode de prédiction de trajectoires, ce qui la lie directement au troisième axe (Prédiction de mouvement). Cependant, elle ne concerne pas le suivi de plusieurs objets (MOT) ou l'extraction de caractéristiques spatio-temporelles.",
+      "apports": "La publication propose une méthode de prédiction de trajectoires basée sur un réseau de neurones, ce qui est pertinent pour le troisième axe A3. Elle propose une approche qui permet de maintenir la continuité des trajectoires malgré des lacunes dans les données.",
+      "limites": "La publication ne discute pas de la gestion des trajectoires ou des changements d'identité des objets, ce qui est pertinent pour le premier axe (Suivi multi-objets).",
+      "axes_a3": [
+        "Prédiction de mouvement"
+      ],
+      "mots_cles": [
+        "prédiction de trajectoires",
+        "navigation maritime",
+        "imputation de données",
+        "réseau de neurones",
+        "continuité des trajectoires"
+      ]
+    }
+  },
+  {
+    "title": "Semantic-Skeleton: Canonizing Quadruped Skeletons for Cross-Skeletal Pose Forecasting",
+    "link": "https://arxiv.org/abs/2611.38100v1",
+    "abstract": "Pose forecasting predicts future poses from observed motion, but existing methods typically assume fixed skeletal structures, limiting cross-species generalization. We propose Semantic-Skeleton, a graph-based framework for cross-skeletal 3D quadruped pose forecasting. Our method uses graph topology to map diverse quadruped skeletons into a shared canonical skeleton, allowing a single forecasting model to operate across inconsistent skeletal layouts. We pair this representation with a diffusion-based forecasting model to generate long-horizon motion predictions. We evaluate it on AnimalSyn3D across multiple forecasting horizons, motion subsets, and unseen-animal experiments. Across horizons, Semantic-Skeleton achieves an MPJPE of 0.05-0.08 meters and a PCP of 80%-87%. Compared with pose forecasting baselines evaluated under per-animal skeleton permutations, our method substantially improves both positional and structural accuracy, reducing MPJPE by 49.0% on average and improving PCP by 20.8%. In the unseen-animal setting, our method reduces MPJPE by 51.0\\% on average, demonstrating stronger cross-skeleton generalization. We further validate Semantic-Skeleton on the real-world PFERD and AcinoSet datasets, where a shared cross-species model achieves performance comparable to species-specific models. These results show that structural canonization improves cross-skeletal forecasting, marking a step toward subject-agnostic animal pose forecasting across different skeletal structures. Code is available at this https URL .",
+    "topics": [
+      "Motion Prediction"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication propose une méthode de prédiction de mouvement pour des quadrupèdes, qui utilise une représentation canonique pour gérer des structures squelettiques variées. Elle améliore les prédictions de pose en comparaison avec des méthodes basées sur des squelettes fixes.",
+      "resume_ru": "Эта работа предлагает метод прогнозирования движения для четвероногих, использующий каноническую представление для управления разнообразными скелетами. Она улучшает прогнозы позы по сравнению с методами, основанными на скелетах, которые остаются неизменными.",
+      "pertinence": 3,
+      "justification": "La publication propose une méthode de prédiction de mouvement pour des quadrupèdes, mais elle ne concerne pas directement les axes A3 de suivi multi-objets, extraction de caractéristiques spatio-temporelles ou prédiction de mouvement. Elle discute de la façon dont les squelettes peuvent être représentés de manière canonique pour gérer des structures squelettiques variées, ce qui peut être utile pour la prédiction de mouvement, mais elle ne fournit pas de détails techniques spécifiques sur ces axes.",
+      "apports": "La publication ne contribue pas directement aux axes A3. Elle discute de la façon de représenter les squelettes de manière canonique pour gérer des structures squelettiques variées, ce qui peut être utile pour la prédiction de mouvement, mais elle ne fournit pas de détails techniques spécifiques sur ces axes.",
+      "limites": "La publication ne fournit pas de détails techniques spécifiques sur les axes A3. Elle discute principalement de la façon de représenter les squelettes de manière canonique.",
+      "axes_a3": [
+        "Prédiction de mouvement"
+      ],
+      "mots_cles": [
+        "prédiction de mouvement",
+        "quadrupède",
+        "représentation canonique",
+        "squelette",
+        "AnimalSyn3D",
+        "PFERD",
+        "AcinoSet"
+      ]
+    }
+  },
+  {
+    "title": "PARMA: PARallel Memory Arbitration Policies for SAM-Based Visual Object Tracking",
+    "link": "https://arxiv.org/abs/2611.38094v1",
+    "abstract": "Memory-based visual object trackers must adapt to appearance changes while preventing erroneous predictions from contaminating subsequent tracking. Different memory policies make different trade-offs between these objectives, creating complementary strengths that a tracker can exploit. Inspired by mixture of experts, we propose PARMA (PARallel Memory Arbitration), a framework that treats parallel memory-policy branches as tracking experts and learns which output to trust at each frame. The experts share a frozen Segment Anything 2.1 model and image features while maintaining distinct tracking histories. A learned gate uses current and past branch signals to select among competing predictions, without modifying any branch's memory. With common box extraction and scoring, PARMA achieves SOTA results among the SAM 2.1-L trackers in our controlled evaluation. It outperforms all five re-run baselines on all three metrics across LaSOT, LaSOT-ext, UAV123 and NFS, reaching 77.20 success AUC on LaSOT and 63.30 on LaSOT-ext. On TNL2K, an external benchmark unused during development, PARMA reaches 62.73 success AUC on 699 test sequences. Pre-registered tests show gains of 1.89 AUC points over the DAM4SAM branch of the same run and 1.32 over an untrained consensus rule whose switching rate was matched on training data.",
+    "topics": [
+      "Multi-Object Tracking"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication propose une méthode de suivi multi-objets basée sur la mémoire partagée, inspirée des experts en mélange. Elle propose une approche qui utilise des stratégies de mémoire parallèles pour améliorer l'efficacité du suivi des objets dans les vidéos.",
+      "resume_ru": "Эта статья предлагает метод параллельного мемориального управления для улучшения работы системы мониторинга нескольких объектов в видео. Метод основан на использовании параллельных стратегий управления памятью для повышения эффективности мониторинга объектов в видео.",
+      "pertinence": 4,
+      "justification": "La publication propose une approche innovante pour le suivi multi-objets, mais elle ne contribue pas directement aux axes de recherche spécifiques de l'analyse temporelle des trajectoires d'objets. Elle ne traite pas de la détection et du suivi des objets, de l'extraction de caractéristiques spatio-temporelles ou de la prédiction de mouvement.",
+      "apports": "La publication propose une nouvelle approche de suivi multi-objets basée sur la mémoire partagée, ce qui peut être utile pour améliorer l'efficacité du suivi des objets dans les vidéos. Cependant, elle ne fournit pas de détails sur l'application de cette méthode à l'analyse temporelle des trajectoires d'objets.",
+      "limites": "La publication ne fournit pas de détails sur l'application de cette méthode à l'analyse temporelle des trajectoires d'objets. Elle ne traite pas de l'association des détections entre les images, de la gestion des trajectoires et des changements d'identité, de l'extraction de caractéristiques spatio-temporelles ou de la prédiction de mouvement.",
+      "axes_a3": [
+        "Suivi multi-objets",
+        "Prédiction de mouvement"
+      ],
+      "mots_cles": [
+        "suivi multi-objets",
+        "mémoire partagée",
+        "Segment Anything 2.1",
+        "expert en mélange",
+        "prédiction de mouvement"
+      ]
+    }
+  },
+  {
+    "title": "IA en contexte de soins : accompagner le bon usage avec le guide CNIL et HAS",
+    "link": "https://www.cnil.fr/fr/ia-en-soins-guide-has-cnil",
+    "category": "RGPD",
+    "summary": "Accueil IA en contexte de soins : accompagner le bon usage avec le guide CNIL et HAS IA en contexte de soins : accompagner le bon usage avec le guide CNIL et HAS 27 novembre 2026 Avec la publication du guide « IA en contexte de soins : accompagner le bon usage » qu’elles ont conjointement élaboré, la Haute Autorité de santé (HAS) et la CNIL se mobilisent pour accompagner les acteurs de la santé en clarifiant les règles et les bonnes pratiques. Imprimer l’article Partager cette page par courriel Diminuer la taille de la police Augmenter la taille de la police À qui s’adresse ce guide ? Le guide IA en contexte de soins a vocation à accompagner les professionnels et organisations de santé pour un déploiement et un usage des systèmes d’IA conforme, sûr et responsable. En effet, ces acteurs doivent respecter le cadre réglementaire et notamment les droits fondamentaux des patients sur leurs données personnelles. Ces systèmes doivent être mis au service de l’humain, pour répondre aux besoins réels des patients, des professionnels et des organisations de santé. Ce guide s’adresse à l’ensemble des déployeurs et utilisateurs de système d’IA du secteur sanitaire . Il offre un cadre adaptable aux différents contextes d’exercice et aux différents niveaux de maturité des organisations de santé. Quel est le contenu du guide ? Issu d’un travail pluridisciplinaire et d’une consultation publique, ce guide : clarifie les obligations légales et réglementaires des déployeurs et des utilisateurs de systèmes d’IA ; guide les professionnels et organisations de santé dans le déploiement de systèmes d’IA ; favorise le bon usage des systèmes d’IA, afin de garantir la qualité et la sécurité des soins ; accompagne les établissements de santé dans leur démarche de certification , pour les critères liés aux systèmes d’IA. Télécharger le guide Ce guide est structuré en onze fiches qui couvrent l’ensemble du cycle de vie d’un système d’IA . Chaque fiche comprend notamment une synthèse, une analyse du cadre légal et réglementaire, ainsi que des principes à mettre en œuvre pour garantir la qualité et la sécurité des soins, dont certains sont indiqués comme prioritaires : Organisation interne et gouvernance Acquisition et contractualisation Sensibilisation, formation et habilitation Information des usagers Consentement et droits des usagers Organisation des soins Au cours de l’utilisation Supervision humaine Traçabilité des usages et des résultats Gestion de la qualité et vigilances Fin du cycle de vie Télécharger la synthèse générale du guide Un guide issu du partenariat CNIL-HAS Ce guide a été réalisé dans le cadre de la convention de partenariat entre la CNIL et la HAS conclue en mars 2026. Reflet d’une position commune de ces deux institutions, il permettra d’accompagner l’utilisation des systèmes d’IA dans le respect du droit et des bonnes pratiques. Ce guide s’inscrit dans le cadre : du projet stratégique 2025-2030 de la HAS , en particulier de la thématique phare « Numérique et IA en santé » ; du plan stratégique 2025-2028 de la CNIL , en particulier de l’axe « Promouvoir une intelligence artificielle éthique et respectueuse des droits ». Document reference Ressources à télécharger Guide IA en contexte de soins - HAS-CNIL [ PDF-1.23 Mo ] Synthèse - Guide IA en contexte de soins : accompagner le bon usage [ PDF-255.14 Ko ] Texte reference Pour approfondir La vidéo présentation du guide par la HAS et la CNIL (Youtube) La convention de partenariat CNIL-HAS Le plan stratégique 2025-2028 de la CNIL Tous les contenus de la CNIL sur l’IA Tous les contenus de la CNIL en santé #Santé #Intelligence artificielle (IA) #RGPD Ceci peut également vous intéresser ... Acteurs du secteur de la livraison : comment définir les responsabilités au regard du RGPD ? 24 novembre 2026 RGPD IA et éducation : une résolution mondiale pour la protection des données 20 novembre 2026 Éducation 48e Assemblée mondiale pour la protection de la vie privée (GPA) 20 novembre 2026 GPA",
+    "analysis": {
+      "resume_fr": "La CNIL et la HAS ont élaboré un guide pour accompagner les acteurs de la santé dans le bon usage des systèmes d'IA, clarifiant les règles et bonnes pratiques. Le guide couvre le cycle de vie d'un système d'IA et offre des principes pour garantir la qualité et la sécurité des soins.",
+      "resume_ru": "КНИЛ и HAS разработали руководство для поддержки участников здравоохранения в правильном использовании систем искусственного интеллекта, разъясняя правила и хорошие практики. Руководство охватывает цикл жизненного цикла системы искусственного интеллекта и предлагает принципы для обеспечения качества и безопасности лечения.",
+      "pertinence": 4,
+      "justification": "Le guide couvre les principaux aspects de la réglementation en matière d'IA dans le contexte de la santé, notamment les obligations légales et les bonnes pratiques, ce qui en fait un document pertinent pour la veille réglementaire.",
+      "implications_rgpd": "Le guide souligne l'importance de respecter les droits fondamentaux des patients, en particulier leurs droits en matière de données personnelles, conformément aux exigences du RGPD.",
+      "points_vigilance": "Les obligations clés incluent la clarification des obligations légales et réglementaires, la formation des utilisateurs, la sensibilisation des patients, et la supervision humaine des systèmes d'IA.",
+      "mots_cles": [
+        "IA en contexte de soins",
+        "guide CNIL-HAS",
+        "systèmes d'IA",
+        "santé",
+        "droits fondamentaux",
+        "sécurité des soins",
+        "RGPD",
+        "systèmes d'IA",
+        "systèmes d'IA",
+        "systèmes d'IA",
+        "systèmes d'IA",
+        "systèmes d'IA",
+        "systèmes d'IA",
+        "systèmes d'IA",
+        "systèmes d'IA",
+        "systèmes d'IA",
+        "systèmes d'IA",
+        "systèmes d'IA",
+        "systèmes d'IA"
+      ]
+    }
+  },
+  {
+    "title": "La CNIL sera présente au Salon des maires et des collectivités locales 2026",
+    "link": "https://www.cnil.fr/fr/salon-maires-collectivites-2026",
+    "category": "RGPD",
+    "summary": "Accueil La CNIL sera présente au Salon des maires et des collectivités locales 2026 La CNIL sera présente au Salon des maires et des collectivités locales 2026 10 novembre 2026 Du 24 au 26 novembre 2026, la CNIL sera présente au Salon des maires et des collectivités locales pour échanger avec les élus et agents territoriaux et répondre à leurs questions. Imprimer l’article Partager cette page par courriel Diminuer la taille de la police Augmenter la taille de la police Retrouvez la CNIL du 24 au 26 novembre 2025 au Pavillon 7.3, stand G44 – Porte de Versailles, Paris Voir le plan interactif Sa présence au Salon des maires et des collectivités locales vous permettra de profiter d’ échanges privilégiés et d’obtenir des réponses à vos questions sur la protection des données . La CNIL sera également présente au Forum IA du 108 ème Congrès des maires , le mercredi 25 novembre de 14 h 30 à 16 h 20 (Salle Liberté) et répondra aux questions sur l’ utilisation d’outils IA par les communes. Une nouvelle version du guide de la CNIL pour les collectivités locales est disponible ! Plan d’action en 4 étapes ; Bons réflexes ; Réagir en cas de violation de données ; Fiches pratiques... Télécharger l’édition 2026 Accompagner les collectivités face aux enjeux de la protection des données Respecter les règles de protection des données personnelles est un facteur de transparence et de sécurité juridique et informatique, donc de confiance à l’égard des administrés et des agents des collectivités. En tant qu’actrices majeures de la vie quotidienne des citoyens, les collectivités locales ont accès à de nombreuses données personnelles pour développer leurs téléservices, mettre en place des systèmes d’information ou encore gérer leurs ressources humaines. De même, les évolutions technologiques conduisent progressivement les autorités publiques à envisager des usages innovants comme l’ intelligence artificielle pour améliorer la qualité des services publics, rendre l’administration plus efficace, ou encore adapter les politiques publiques à la diversité des territoires. La CNIL accompagne depuis de nombreuses années les collectivités, notamment via guide dédié et ses fiches pratiques , qui recouvrent les obligations et les bonnes pratiques en matière de protection des données (définition des objectifs, transparence, droits des personnes, cybersécurité, analyse d’impact (AIPD) , responsabilités des acteurs…). Texte reference En savoir plus Le programme du Salon - Site du Salon des maires et des collectivités locales Le plan du Salon - Site du Salon des maires et des collectivités locales Webinaire : le RGPD appliqué aux collectivités territoriales le 8 décembre 2026 (ouverture des inscriptions le 23 novembre) Tous les contenus de la CNIL pour accompagner les collectivités territoriales Document reference Ressources à télécharger Guide pratique RGPD pour les collectivités territoriales [ PDF-2.28 Mo ] [AFFICHE] - Protection des données dans les collectivités : Adoptez les 6 bons réflexes - PDF - 261 Ko [ PDF-261.32 Ko ] Guide Communication Politique - Protéger les données des électeurs [ PDF-428.93 Ko ] #Évènement #Collectivités territoriales Ceci peut également vous intéresser ... Cybersécurité des collectivités territoriales : la CNIL prononce dix sanctions 09 novembre 2026 Sanction Journée RGPD à Poitiers : cybersécurité, IA et conformité au cœur des enjeux de protection des... 20 octobre 2026 Journées RGPD Rencontres Informatique & Libertés 2026 : voir la rediffusion de l'évènement 09 octobre 2026 Évènement",
+    "analysis": {
+      "resume_fr": "La CNIL participera au Salon des maires et des collectivités locales en 2026, où elle fournira des informations sur la protection des données. Elle proposera également des fiches pratiques et un guide dédié aux collectivités locales. La CNIL continue d'accompagner les collectivités dans leur utilisation des outils d'intelligence artificielle pour améliorer les services publics.",
+      "resume_ru": "КНИЛ будет участвовать в Salon des мэров и местных властей в 2026 году, где она предоставит информацию о защите данных. Она также предложит практик и руководство для местных властей. КНИЛ продолжает сопровождать местные властные учреждения в использовании интеллектуальных помощников для улучшения общественных услуг.",
+      "pertinence": 4,
+      "justification": "La note de 4 est basée sur le contenu de la publication qui souligne la présence de la CNIL au Salon des maires et des collectivités locales, mais ne fournit pas de détails sur les réglementations spécifiques, comme le RGPD, la vidéo-surveillance, la biométrie ou l'AI Act.",
+      "implications_rgpd": "La participation de la CNIL au Salon des maires et des collectivités locales souligne l'importance de la protection des données personnelles dans les collectivités locales. Cela souligne également l'importance de l'utilisation d'outils d'intelligence artificielle pour améliorer les services publics.",
+      "points_vigilance": "Les collectivités locales doivent veiller à respecter les règles de protection des données personnelles, notamment celles du RGPD. Elles doivent également utiliser les outils d'intelligence artificielle de manière conforme aux réglementations en vigueur.",
+      "mots_cles": [
+        "CNIL",
+        "Salon des maires et des collectivités locales",
+        "RGPD",
+        "Intelligence artificielle",
+        "Collectivités locales",
+        "Protection des données",
+        "Cybersécurité",
+        "Biométrie"
+      ]
+    }
+  },
+  {
+    "title": "Cybersécurité des collectivités territoriales : la CNIL prononce dix sanctions",
+    "link": "https://www.cnil.fr/fr/sanctions-cybersecurite-collectivites-territoriales",
+    "category": "RGPD",
+    "summary": "Accueil Cybersécurité des collectivités territoriales : la CNIL prononce dix sanctions Cybersécurité des collectivités territoriales : la CNIL prononce dix sanctions 09 novembre 2026 En novembre 2026, la CNIL a prononcé dix sanctions simplifiées à l’encontre de collectivités territoriales et d’un établissement public, pour des manquements relatifs à la cybersécurité. Imprimer l’article Partager cette page par courriel Diminuer la taille de la police Augmenter la taille de la police Le contexte Les collectivités territoriales (communes, départements, régions) traitent un grand nombre de données, pour certaines sensibles (gestion de l’état civil des usagers, versement de prestations sociales, données financières, ou encore données concernant des mineurs). C’est pourquoi, face au nombre croissant de cyberattaques, la CNIL a décidé, en 2025, de faire de la cybersécurité des collectivités territoriales l’une de ses thématiques annuelles de contrôle . Plusieurs collectivités territoriales, acteurs publics, ainsi que leurs prestataires, ont ainsi été contrôlés, afin de vérifier que les mesures de sécurité, techniques, organisationnelles et physiques, mises en œuvre pour protéger les données des administrés étaient suffisantes. Les contrôles ont révélé plusieurs manquements au RGPD et à la loi Informatique et Libertés, entraînant dix sanctions financières dans le cadre de la procédure simplifiée. Les manquements sanctionnés Des manquements à la sécurité (article 32 du RGPD) Les manquements relevés témoignent de la diversité des failles pouvant affecter la sécurité d’un système d’information. Il a notamment été constaté que : les modalités d’authentification permettant aux agents des collectivités de se connecter à distance (notamment en télétravail) n’étaient pas suffisamment robustes, en particulier pour ceux disposant de privilèges élevés (absence d’authentification multifacteur pour les administrateurs) ; certains prestataires extérieurs (par exemple, des éditeurs de logiciels) pouvaient accéder au réseau des collectivités de manière permanente, sans y être autorisés au cas par cas, ou via des comptes partagés entre plusieurs salariés ; les mesures déployées afin de détecter les comportements anormaux étaient inefficaces ( journalisation incomplète ou absence d’exploitation en temps réel ou à court terme des journaux ) ; le cloisonnement du réseau était insuffisant, ce qui pouvait étendre l’impact d’une violation à plusieurs segments du réseau ; certains systèmes d’exploitation utilisés par des serveurs étaient obsolètes : ils n’étaient plus maintenus à jour par leur éditeur et ne bénéficiaient donc pas des correctifs de sécurité adéquats ; certains mots de passe utilisés étaient insuffisamment robustes, transmis en clair aux usagers ou stockés dans des conditions ne permettant pas de garantir leur confidentialité. L’ensemble de ces manquements exposaient les données, parfois sensibles, des administrés à des risques de perte de confidentialité. Certaines des collectivités contrôlées ont d’ailleurs subi une ou plusieurs violations de données, qui auraient pu être évitées si les mesures adéquates avaient été prises. Plusieurs décisions relèvent également que les systèmes d’information des collectivités, utilisés notamment pour échanger en ligne avec les administrés, ne faisaient pas l’objet d’une homologation de sécurité avant leur mise en service, alors que le référentiel général de sécurité (RGS) l’exige. Cette homologation, rendue obligatoire , permet aux autorités administratives d’assurer la mise en conformité de leur système d’information. Un manquement à l’obligation d’effectuer une analyse d’impact (article 90 de la loi Informatique et Libertés) Plusieurs collectivités ont été sanctionnées pour ne pas avoir réalisé d’ analyse d’impact (AIPD) préalablement à la mise en œuvre des systèmes de vidéoprotection installés sur la voie publique, qui constituent « une surveillance systématique à grande échelle d’une zone accessible au public ». Les sanctions prononcées Des amendes allant de 3 000 € à 20 000 € (maximum légal pour ce type de procédure) ont été prononcées. Ces montants tiennent notamment compte du nombre de manquements relevés et de leur gravité, des catégories de données traitées (données de mineurs, coordonnées bancaires, etc.), du budget de chacune des collectivités et du nombre de personnes concernées. Ils tiennent également comptent des mesures prises pour se mettre en conformité. La CNIL, qui consacre en 2026 la moitié de ses contrôles et actions répressives à la sécurité des données , poursuivra ses vérifications afin de s’assurer que les données, parfois sensibles, des administrés sont traitées dans des conditions de sécurité satisfaisantes par les collectivités territoriales et leurs prestataires. D’autres procédures sont actuellement en cours et pourraient mener, en cas de manquements, à des sanctions, des mises en demeure ou des rappels aux obligations. En parallèle, la CNIL poursuit ses actions de sensibilisation et d’accompagnement des collectivités territoriales en matière de cybersécurité. Cette double action de contrôle et d’accompagnement s’inscrira également dans la préparation de l’entrée en application de la directive NIS2, en cours de transposition, qui met à la charge notamment des collectivités territoriales de nouvelles exigences en matière de sécurité informatique. Texte reference Texte de référence Article 32 du RGPD (sécurité) Article 90 de la loi Informatique et Libertés (AIPD) Texte reference Pour approfondir La procédure de sanction simplifiée Les thématiques annuelles de contrôle 2025 La sécurité des données #Sanction #Collectivités territoriales #Cybersécurité #Sécurité #AIPD Ceci peut également vous intéresser ... Conservation des mots de passe clients en clair : la CNIL prononce une sanction de 5 millions ... 18 novembre 2026 Sanction La CNIL a prononcé 38 nouvelles sanctions en procédure simplifiée depuis juin 2026 17 novembre 2026 Sanction La CNIL sera présente au Salon des maires et des collectivités locales 2026 10 novembre 2026 Évènement",
+    "analysis": {
+      "resume_fr": "La CNIL a sanctionné dix collectivités territoriales pour manquements à la cybersécurité, soulignant des problèmes de sécurité, notamment dans l'authentification, l'exploitation des journaux et l'utilisation de mots de passe insuffisamment robustes. Ces sanctions sont liées à des manquements au RGPD et à la loi Informatique et Libertés, mettant en lumière les risques pour les données des administrés.",
+      "resume_ru": "КНС наложила штрафы на десять территориальных образований за нарушения в области кибербезопасности, выявив проблемы с безопасностью, включая неустойчивую аутентификацию, недостаточную эксплуатацию журналов и использование слабых паролей. Эти штрафы связаны с нарушениями GDPR и закона об информации и правах человека, подчеркивая риски для данных граждан.",
+      "pertinence": 5,
+      "justification": "La note de 5 est attribuée car le texte couvre tous les points demandés (RGPD, vidéo-surveillance, biométrie, AI Act et réglementation européenne, sécurité des systèmes d'IA) et détaille précisément les sanctions et les manquements aux réglementations.",
+      "implications_rgpd": "Les sanctions soulignent l'importance de la mise en œuvre rigoureuse des dispositions du RGPD, en particulier celles relatives à la sécurité des systèmes d'information, à l'authentification et à l'analyse d'impact.",
+      "points_vigilance": "Les obligations à vérifier incluent l'authentification robuste, l'exploitation des journaux en temps réel, l'analyse d'impact préalable et la conformité avec le référentiel général de sécurité.",
+      "mots_cles": [
+        "CNIL",
+        "cybersécurité",
+        "collectivités territoriales",
+        "sanctions",
+        "RGPD",
+        "loi Informatique et Libertés",
+        "manquements",
+        "authentification",
+        "sécurité",
+        "analyse d'impact",
+        "systèmes d'information",
+        "cyberattaques",
+        "CNIL",
+        "NIS2",
+        "sécurité informatique"
+      ]
+    }
+  },
+  {
+    "title": "Hodge Spectral Concentration in Simplicial Complex Neural Networks",
+    "link": "https://arxiv.org/abs/2611.41894v1",
+    "abstract": "Simplicial neural networks extend learning on graphs to higher-order topological structures, but the dynamics of feature propagation in these networks remain understudied. We develop a framework that characterizes these dynamics through the Hodge decomposition: rather than a single energy, as used for over-smoothing and -sharpening in graph neural networks, we track the feature-normalized lower and upper Hodge Rayleigh quotients separately. This decouples spectral concentration from changes in feature magnitude and retains information about the gradient and curl subspaces, allowing us to distinguish three forms of spectral concentration: harmonic-dominant, gradient-dominant, and curl-dominant dynamics. For linear simplicial convolutions with independent, symmetric weights, we first show that the dynamics are a gradient flow of a learnable energy and derive three competing growth rates associated with the harmonic and highest-frequency gradient and curl eigenspaces, then show that these rates determine the asymptotic regime for almost every input. We further bound how far each Rayleigh quotient is from its predicted limit at any finite depth, extend this bound to elementwise nonlinearities such as tanh under certain conditions, and show that the results hold at every simplicial rank. Computed from the learned weights and Hodge frequencies, these rates provide a post-training diagnostic of which eigenspace the normalized features concentrate in. We instantiate our framework with normalized propagation choices, including an adjacency-like form that recovers graph convolution at rank zero. Finally, experiments on synthetic edge classification, ocean-drifter trajectory prediction, and additional real-world datasets with nonlinear flows and other simplicial architectures validate the predictions and illustrate how supervision and the choice of propagation operator select the regime.",
+    "topics": [
+      "Motion Prediction"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication traite des réseaux neuronaux simples qui étendent la apprentissage sur les graphes aux structures topologiques de haut ordre. Elle introduit une décomposition de Hodge pour caractériser les dynamiques de propagation des caractéristiques, séparant les quotients de Rayleigh normalisés pour décomposer la concentration spectrale en trois formes : harmonique, gradiente et tourbillon. Les résultats sont validés sur des données synthétiques et réelles, montrant comment la supervision et l'opérateur de propagation influencent la concentration des caractéristiques.",
+      "resume_ru": "Эта работа рассматривает симплициальные нейронные сети, которые расширяют обучение на графах на высшие порядки топологических структур. Она вводит декомпозицию Ходжа для характеристики динамики распространения признаков, разделяя нормированные quotients de Rayleigh для разделения спектральной концентрации на три формы: гармоническую, градиентную и вихревую. Результаты подтверждены на синтетических данных и реальных наборах данных, показывая, как контроль и оператор распространения влияют на концентрацию признаков.",
+      "pertinence": 2,
+      "justification": "La publication ne traite pas directement des suivi multi-objets, de l'extraction de caractéristiques spatio-temporelles ou de la prédiction de mouvement. Bien que le contenu mentionne des réseaux neuronaux simples et la décomposition de Hodge, il ne fournit pas de détails sur la détection et le suivi de plusieurs objets, l'analyse des trajectoires d'objets ou la prédiction de mouvement. La décomposition de Hodge est utilisée pour caractériser les dynamiques de propagation des caractéristiques, mais elle ne fournit pas de détails sur la prédiction de mouvement.",
+      "apports": "La publication introduit la décomposition de Hodge pour caractériser les dynamiques de propagation des caractéristiques dans les réseaux neuronaux simples. Cela pourrait être utile pour comprendre les dynamiques de propagation des caractéristiques, mais elle ne fournit pas de détails sur la prédiction de mouvement.",
+      "limites": "La publication ne fournit pas de détails sur la prédiction de mouvement. Elle ne traite pas directement des suivi multi-objets, de l'extraction de caractéristiques spatio-temporelles ou de la prédiction de mouvement.",
+      "axes_a3": [
+        "Prédiction de mouvement"
+      ],
+      "mots_cles": [
+        "Hodge decomposition",
+        "Simplicial neural networks",
+        "Simplicial convolutions",
+        "Feature propagation",
+        "Spectral concentration"
+      ]
+    }
+  },
+  {
+    "title": "Labelled Multi-Object Fusion for Distributed Tracking in Partially Observable Heterogeneous Sensor Networks",
+    "link": "https://arxiv.org/abs/2611.39539v1",
+    "abstract": "We consider the problem of using a distributed network of heterogeneous sensors with partial observability, limited communication bandwidth and computing power to track multiple, unknown, and time-varying numbers of objects. The fundamental problem in this context, distributed multi-object tracking (DMOT) to achieve globally consistent object states and labels or identities at each sensor node, is non-trivial. We propose a new distributed framework for fusing labelled multi-object states in practical operating conditions. We formulate fusion as a multi-dimensional assignment problem. To overcome the inherent curse of dimensionality in the NP-hard problem, we devise a tractable hypothesis generation strategy exploiting geometric sparsity. Coupled with a novel cost structure to explicitly quantify cross-sensor association quality, this strategy translates the problem into an integer linear programming formulation, with a reduced solution space, solvable using standard algorithms. The rigorous formulation enables robust association across sensors without requiring prior knowledge of sensor topology, field of view information or full observability. Importantly, the proposed framework is agnostic to local tracking algorithms, allowing seamless integration with existing filtering methods while maintaining scalability. In contrast to current approaches seeking approximations via heuristics such as pairwise matching or clustering, we provide a theoretically grounded framework for the problem. Significantly, extensive experiments in representative tracking scenarios demonstrate that the proposed approach consistently improves the accuracy of fused trajectories and identity consistency compared to current state-of-the-art methods, whilst maintaining communication and computational tractability.",
+    "topics": [
+      "Multi-Object Tracking"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication propose une nouvelle approche pour le suivi distribué de plusieurs objets dans un réseau de capteurs hétérogènes avec des informations partielles et des capacités de communication limitées. Elle met en avant une méthode de fusion de labels pour résoudre le problème de suivi multi-objets distribué (DMOT).",
+      "resume_ru": "Эта работа предложила новую архитектуру для объединения маркированных состояний множества объектов в распределенном сетевом сенсорном ресурсе с частичными наблюдениями и ограниченными возможностями коммуникации. Она подчеркивает метод объединения маркированных состояний для решения проблемы распределенного многозначного объектного отслеживания (DMOT).",
+      "pertinence": 4,
+      "justification": "La publication contribue aux axes A3 en proposant une méthode de fusion de labels pour le suivi multi-objets distribué, ce qui implique un suivi multi-objets. Cependant, elle ne couvre pas complètement les aspects d'extraction de caractéristiques spatio-temporelles ou de prédiction de mouvement.",
+      "apports": "La publication propose une méthode de fusion de labels pour le suivi multi-objets distribué, ce qui peut aider à résoudre le problème de l'association entre les capteurs. Elle ne couvre pas les aspects de l'extraction de caractéristiques spatio-temporelles ou de la prédiction de mouvement.",
+      "limites": "La publication ne couvre pas complètement les aspects de l'extraction de caractéristiques spatio-temporelles ou de la prédiction de mouvement.",
+      "axes_a3": [
+        "Suivi multi-objets",
+        "Prédiction de mouvement"
+      ],
+      "mots_cles": [
+        "Suivi multi-objets",
+        "Distributed Multi-Object Tracking (DMOT)",
+        "Fusion de labels",
+        "Hétérogène",
+        "Réseau de capteurs",
+        "Observabilité partiellement observée",
+        "Génération de hypothèses",
+        "Stratégie de coût"
+      ]
+    }
+  },
+  {
+    "title": "Evidence-Driven Failure Diagnosis and Recovery for Video Object Segmentation",
+    "link": "https://arxiv.org/abs/2611.38601v1",
+    "abstract": "Despite advances in visual object tracking, occlusions, appearance changes, and distractors continue to cause persistent failures. Existing methods improve propagation robustness, while recent VLM-based approaches enable explicit verification and correction. However, reliable self-correction requires more than detecting errors and predicting corrections: it demands principled decisions about when to intervene, whether a correction is reliable, and when additional evidence is necessary. We address these challenges with an evidence-driven self-correcting framework comprising three components: (i) a training-free sequential failure detector that accumulates evidence from temporal dynamics, (ii) a unified VLM that jointly assesses tracking correctness and localization, trained with identity-conditioned contrasts for recovery and restraint, and (iii) active zooming with confidence-aware commitment to resolve identity ambiguity and prevent unreliable memory updates. Our framework improves SAM~3 on all four VOS benchmarks while running 3.3$\\times$ faster than Dual-Agent, detects 86\\% of failures on SA-V with nearly half of Dual-Agent's inspections, and transfers to SAM~2.1 and SeC without adaptation, gaining up to 15.4 J&F. Project page: this https URL .",
+    "topics": [
+      "Multi-Object Tracking",
+      "Temporal Analysis et Temporal Features"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication traite des problèmes de détection et de suivi d'objets dans les vidéos, notamment les ombres, les changements de couleur et les éléments distrayants. Elle propose une méthode basée sur l'évidence pour corriger les erreurs de détection et de localisation.",
+      "resume_ru": "Эта статья затрагивает проблемы обнаружения и следования объектам в видео, включая тени, изменения цвета и distractors. Она предлагает метод, основанный на доказательствах, для исправления ошибок обнаружения и местоположения.",
+      "pertinence": 2,
+      "justification": "La publication ne traite pas directement du suivi multi-objets, de l'extraction de caractéristiques spatio-temporelles ou de la prédiction de mouvement. Elle discute plutôt de problèmes de détection et de localisation d'objets dans les vidéos, ce qui ne correspond pas aux axes A3.",
+      "apports": "La publication ne contribue pas directement aux axes A3. Elle ne propose pas de méthode de suivi multi-objets, d'extraction de caractéristiques spatio-temporelles ou de prédiction de mouvement.",
+      "limites": "La publication ne traite pas des problèmes de suivi multi-objets, d'extraction de caractéristiques spatio-temporelles ou de prédiction de mouvement. Elle discute plutôt de problèmes de détection et de localisation d'objets dans les vidéos.",
+      "axes_a3": [
+        "Extraction de caractéristiques spatio-temporelles"
+      ],
+      "mots_cles": [
+        "suivi multi-objets",
+        "extraction de caractéristiques spatio-temporelles",
+        "prédiction de mouvement"
+      ]
+    }
+  },
+  {
+    "title": "Less Noise, More Motion: Revisiting Human Motion Diffusion",
+    "link": "https://arxiv.org/abs/2611.38246v1",
+    "abstract": "Diffusion and flow matching human motion models require three coupled design choices: the motion representation (raw joint positions, engineered redundant features, or autoencoder latents), the prediction target (velocity, noise, or clean motion), and the loss space. Current works inherit their prediction targets and loss objectives from image generation or set them for convenience and rely on redundant or latent representations, which can help hide unwanted generative noise at the cost of error-prone processing, lossy reconstruction, and challenges in applying spatial control. Raw joint positions are a simpler representation, but we observe that standard velocity and noise prediction models operating on them produce motion jitter and bone-length fluctuations that metrics such as FID fail to capture. We conduct a systematic study on this design space and train a flow-matching Transformer with all nine prediction-loss combinations on the HumanML3D and KIT-ML datasets. We find that clean motion prediction is key to producing high-quality predictions for diffusion models trained on raw joint position data. This matches the FID of velocity prediction with half the Jerk (a proxy for jitter), converges in half the training iterations, and performs well even at 5M parameters. When combined with a logit-normal timestep sampler and simple Euler solver, it lowers HumanML3D FID by 40% over prior raw-motion diffusion methods at three to four times fewer network evaluations. This advantage vanishes when applied to autoencoder latent motion features, which supports our hypothesis that the relative advantage of clean motion prediction stems from the intrinsic low-dimensional nature of plausible human motion data. this https URL",
+    "topics": [
+      "Motion Prediction"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication discute des choix de représentation de mouvement et de cible de prédiction pour les modèles de mouvement humain, mettant en avant l'importance de la prédiction de mouvement propre et de la minimisation de l'erreur de génération.",
+      "resume_ru": "Публикация обсуждает выборы представления движения и цели предсказания для моделей движения человека, подчеркивая важность предсказания движения и минимизации ошибки генерации.",
+      "pertinence": 4,
+      "justification": "La publication discute des choix de prédiction de mouvement, ce qui la lie à l'axe Prédiction de mouvement. Cependant, elle ne contribue pas directement au suivi multi-objets ou à l'extraction de caractéristiques spatio-temporelles.",
+      "apports": "La publication met en avant l'importance de la prédiction de mouvement propre et de la minimisation de l'erreur de génération, ce qui peut être utile pour améliorer les modèles de mouvement. Elle ne présente pas de méthode expérimentalement validée.",
+      "limites": "La publication ne fournit pas de détails sur les méthodes expérimentales utilisées pour tester ces hypothèses, ce qui limite notre compréhension de la validité de ses conclusions.",
+      "axes_a3": [
+        "Prédiction de mouvement"
+      ],
+      "mots_cles": [
+        "diffusion",
+        "flow matching",
+        "motion prediction",
+        "human motion",
+        "raw joint positions",
+        "velocity prediction",
+        "noise prediction",
+        "FID",
+        "Jerk",
+        "logit-normal timestep sampler",
+        "Euler solver"
+      ]
+    }
+  },
+  {
+    "title": "CiPAL: Scaling Probabilistic Learning Under Algebraic Constraints",
+    "link": "https://arxiv.org/abs/2611.37861v1",
+    "abstract": "Machine learning models often treat predictions as unconstrained points, although real outputs must satisfy semantic constraints: trajectories should avoid obstacles, physical quantities obey laws, and engineering designs must be feasible. To represent predictive uncertainty while respecting constraints, probabilistic algebraic layers compositionally combines unconstrained probabilistic predictions with domain-specific algebraic constraints, restricting their support to outputs that satisfy these constraints. However, exact normalization becomes inefficient as dimensionality grows. To overcome this limitation, we design a new family of plug-and-play differentiable prediction layers, CiPAL, that exploit structure common in real-world constrained problems: constraints often involve only subsets of variables; their feasibility boundaries are usually spatially localized; as well as data, requiring to deal with constraints in an adaptive way. We showcase CiPAL on real-world applications in trajectory prediction and optical engineering, where it outperforms existing methods in both log-likelihood and point-prediction metrics, while guaranteeing the satisfaction of the constraints.",
+    "topics": [
+      "Motion Prediction"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication propose une approche de prédiction de mouvement qui respecte des contraintes spécifiques, comme éviter les obstacles, respecter les lois physiques et garantir la faisabilité des designs. Elle combine modèles probabilistes avec contraintes spécifiques pour représenter l'incertitude des prédictions tout en respectant ces contraintes.",
+      "resume_ru": "Эта публикация предлагает подход к предсказанию движения, который учитывает специфические ограничения, такие как избегание препятствий, соблюдение физических законов и обеспечение физической возможной реализации. Она комбинирует вероятностные модели с специфическими ограничениями для представления неопределенности предсказаний при соблюдении этих ограничений.",
+      "pertinence": 4,
+      "justification": "La publication propose une approche de prédiction de mouvement qui respecte des contraintes spécifiques, ce qui est pertinent pour le sujet A3. Cependant, elle ne concerne pas directement le suivi multi-objets, l'extraction de caractéristiques spatio-temporelles ou la prédiction de mouvement.",
+      "apports": "La publication propose une approche de prédiction de mouvement qui respecte des contraintes spécifiques, ce qui peut être utile pour améliorer les prédictions de mouvement dans des applications spécifiques. Elle introduit une nouvelle famille de couches de prédiction différentiables (CiPAL) qui exploite la structure commune dans les problèmes réels avec des contraintes.",
+      "limites": "La publication ne concerne pas directement le suivi multi-objets, l'extraction de caractéristiques spatio-temporelles ou la prédiction de mouvement. Elle ne fournit pas de détails sur comment ces couches de prédiction différentiables (CiPAL) sont appliquées pour ces axes.",
+      "axes_a3": [
+        "Prédiction de mouvement"
+      ],
+      "mots_cles": [
+        "prédiction de mouvement",
+        "contraintes spécifiques",
+        "CiPAL",
+        "différentiable",
+        "probabiliste",
+        "algebraique"
+      ]
+    }
+  },
+  {
+    "title": "M-WAM: Motion-Centric World Action Model",
+    "link": "https://arxiv.org/abs/2611.37674v1",
+    "abstract": "World-action models learn robot control alongside future prediction, but their predictive objectives commonly emphasize visual appearance. We investigate dense 3D scene motion as a supervision target for action learning. We introduce M-WAM, which predicts pixel-aligned 3D point trajectories organized into image-like motion maps. A pretrained image-generation backbone models these trajectories, while motion and action objectives jointly optimize the scene features used by the policy. In training, we reconstruct dense trajectories on demand from the per-frame simulator geometry. This avoids precomputing every frame pair and reduces export and storage costs from quadratic to linear in episode length. At deployment, the policy generates actions directly without predicting future motion. In RoboTwin ablations, 3D motion improves success by 10.9 percentage points over last-frame RGB prediction and 6.9 points over 2D motion. M-WAM's mean success rate on LIBERO-Plus is 1.7 points higher than ImageWAM's. Across three real-robot tasks, it achieves twice the mean success rate of LingBot-VA. These results support explicit 3D motion prediction as an effective training objective for manipulation policies. All code and data will be publicly released. Project page: this https URL .",
+    "topics": [
+      "Motion Prediction"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication présente une méthode appelée M-WAM qui prédit des trajectoires 3D de points alignés aux pixels, utilisant des modèles de génération d'images pré-entraînés. Elle s'intéresse à la prédiction de mouvement 3D comme un objectif de supervision pour l'apprentissage de contrôles robotiques, améliorant ainsi les performances des politiques de manipulation.",
+      "resume_ru": "Эта публикация представляет собой метод, называемый M-WAM, который предсказывает 3D-трассировки точек, ориентированных на пиксели, используя предварительно обученные модели генерации изображений. Она исследует предсказание 3D-движения как целевое для обучения управления роботами, улучшая таким образом эффективность стратегий управления.",
+      "pertinence": 4,
+      "justification": "La publication couvre l'axe de la prédiction de mouvement, en introduisant M-WAM comme une méthode pour prédire des trajectoires 3D de points alignés aux pixels. Cependant, elle ne contribue pas directement au suivi multi-objets ou à l'extraction de caractéristiques spatio-temporelles.",
+      "apports": "Contribution technique clairement pertinente pour l'axe de la prédiction de mouvement. M-WAM introduit une nouvelle approche pour prédire des trajectoires 3D de points alignés aux pixels, ce qui peut améliorer les performances des politiques de manipulation.",
+      "limites": "La publication ne fournit pas d'informations sur la manière dont M-WAM gère le suivi de plusieurs objets ou l'association entre les détections entre les images.",
+      "axes_a3": [
+        "Prédiction de mouvement"
+      ],
+      "mots_cles": [
+        "M-WAM",
+        "prédiction de mouvement",
+        "3D motion prediction",
+        "World-action models",
+        "motion-centric",
+        "action learning",
+        "robot control",
+        "dense 3D scene motion",
+        "image-like motion maps"
+      ]
+    }
+  },
+  {
+    "title": "FIDO the Robot Dog: Learning Dynamics Models via In-the-Wild Fetch",
+    "link": "https://arxiv.org/abs/2611.37297v1",
+    "abstract": "Learning generalizable dynamics models requires diverse, grounded training data. Existing approaches trained on internet-sourced data are constrained by the availability of high-quality samples, while the diversity of real-world data collection efforts is limited by infrastructure and operator demands. In our work, we propose collecting dynamics data through natural, embodied robot interactions. We present Fetch Interaction for Dynamics Observation (FIDO), a robot quadruped that collects in-the-wild dynamics data by playing fetch. FIDO first observes a ball trajectory thrown by a user. Then, it retrieves the ball and returns it, creating a naturally engaging and repeatable interaction that yields grounded observations of object dynamics, including the arc of throws, the effect of gravity, and the variability of real-world conditions. We collect FIDO data across N=18 users in three in-the-wild environments. A projectile dynamics model trained on this data exhibits strong transfer to unseen domain-adjacent tasks. FIDO outperforms a pretrained VLM baseline by 29.1% on shuttlecock trajectory prediction in badminton and by 26.8% on ball trajectory prediction in baseball, with both results improving monotonically with the diversity of collected fetch data. Our learned dynamics model is also directly useful for robot planning: a robot plans through these learned dynamics to catch a balloon before it hits the ground, where the addition of FIDO data improves catching performance by 20.0%. These results suggest that in-the-wild interaction diversity is a key driver of learning generalizable physical dynamics. Additional visuals can be found at our website this https URL",
+    "topics": [
+      "Motion Prediction"
+    ],
+    "analysis": {
+      "resume_fr": "Cette publication propose une méthode pour apprendre des modèles dynamiques généralement applicables en collectant des données de dynamique à partir d'interaction naturelle entre un robot quadrupède et l'environnement réel. Le robot, nommé FIDO, joue la partie de fetch avec des utilisateurs pour observer et capturer des données de dynamique réelles.",
+      "resume_ru": "Эта работа предлагает метод для обучения генерализуемых динамических моделей с использованием природной взаимодействия между роботом-квадропедом и реальным окружением. Робот, известный как FIDO, играет роль в игре fetch с пользователями для наблюдения и сбора реальных данных о динамике.",
+      "pertinence": 4,
+      "justification": "La publication propose une méthode innovante pour collecter des données de dynamique à partir de l'interaction naturelle entre un robot et l'environnement réel, ce qui correspond à l'axe Extraction de caractéristiques spatio-temporelles. Cependant, elle ne contribue pas directement au suivi multi-objets ou à la prédiction de mouvement.",
+      "apports": "La publication propose une méthode innovante pour collecter des données de dynamique à partir d'interaction naturelle entre un robot et l'environnement réel, ce qui pourrait améliorer la précision des détections et des caractéristiques spatio-temporelles. Elle ne contribue pas directement au suivi multi-objets ou à la prédiction de mouvement.",
+      "limites": "La publication ne fournit pas de détails sur les performances de prédiction de mouvement, ce qui limite notre capacité à évaluer sa contribution à ce sujet.",
+      "axes_a3": [
+        "Extraction de caractéristiques spatio-temporelles"
+      ],
+      "mots_cles": [
+        "FIDO",
+        "robot quadrupède",
+        "dynamique générale",
+        "interaction naturelle",
+        "dynamique réelle",
+        "fetch",
+        "dynamique observation",
+        "dynamique modèle",
+        "dynamique apprentissage",
+        "dynamique prédiction"
+      ]
+    }
+  }
+]

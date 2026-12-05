@@ -1,0 +1,202 @@
+[
+  {
+    "category": "MOT",
+    "title": "Hodge Spectral Concentration in Simplicial Complex Neural Networks",
+    "link": "https://arxiv.org/abs/2611.41894v1"
+  },
+  {
+    "category": "MOT",
+    "title": "Direction-Aware Kinematics-Conditioned Graph Hypernetwork for Human Trajectory Prediction",
+    "link": "https://arxiv.org/abs/2611.41838v1"
+  },
+  {
+    "category": "MOT",
+    "title": "CRISP: Skeleton-Aware Conformal Regions for Reliable Human Motion Prediction",
+    "link": "https://arxiv.org/abs/2611.41122v1"
+  },
+  {
+    "category": "MOT",
+    "title": "Hamilton-Jacobi Networks: Unifying Conserved-Quantity Discovery and Symplectic Trajectory Prediction",
+    "link": "https://arxiv.org/abs/2611.40029v1"
+  },
+  {
+    "category": "MOT",
+    "title": "Flow2Act: Learning to Act through Geometrically Grounded Motion Anticipation",
+    "link": "https://arxiv.org/abs/2611.39834v1"
+  },
+  {
+    "category": "MOT",
+    "title": "Labelled Multi-Object Fusion for Distributed Tracking in Partially Observable Heterogeneous Sensor Networks",
+    "link": "https://arxiv.org/abs/2611.39539v1"
+  },
+  {
+    "category": "MOT",
+    "title": "Evidence-Driven Failure Diagnosis and Recovery for Video Object Segmentation",
+    "link": "https://arxiv.org/abs/2611.38601v1"
+  },
+  {
+    "category": "MOT",
+    "title": "Where to Search? Generative Search Center Prediction Enhancing Visual Object Tracking Under Fast Motion",
+    "link": "https://arxiv.org/abs/2611.38586v1"
+  },
+  {
+    "category": "MOT",
+    "title": "Less Noise, More Motion: Revisiting Human Motion Diffusion",
+    "link": "https://arxiv.org/abs/2611.38246v1"
+  },
+  {
+    "category": "MOT",
+    "title": "CiPAL: Scaling Probabilistic Learning Under Algebraic Constraints",
+    "link": "https://arxiv.org/abs/2611.37861v1"
+  },
+  {
+    "category": "MOT",
+    "title": "M-WAM: Motion-Centric World Action Model",
+    "link": "https://arxiv.org/abs/2611.37674v1"
+  },
+  {
+    "category": "MOT",
+    "title": "FIDO the Robot Dog: Learning Dynamics Models via In-the-Wild Fetch",
+    "link": "https://arxiv.org/abs/2611.37297v1"
+  },
+  {
+    "category": "MOT",
+    "title": "Robust vessel trajectory prediction under long missing gaps",
+    "link": "https://arxiv.org/abs/2611.37036v1"
+  },
+  {
+    "category": "MOT",
+    "title": "Semantic-Skeleton: Canonizing Quadruped Skeletons for Cross-Skeletal Pose Forecasting",
+    "link": "https://arxiv.org/abs/2611.38100v1"
+  },
+  {
+    "category": "MOT",
+    "title": "PARMA: PARallel Memory Arbitration Policies for SAM-Based Visual Object Tracking",
+    "link": "https://arxiv.org/abs/2611.38094v1"
+  },
+  {
+    "category": "MOT",
+    "title": "Attributing Agentic Failure in Reasoning Vision-Language Models with Interactive 2D Environments",
+    "link": "https://arxiv.org/abs/2611.33162"
+  },
+  {
+    "category": "MOT",
+    "title": "Quantum Machine Learning for Signature Forgery Detection",
+    "link": "https://arxiv.org/abs/2611.33163"
+  },
+  {
+    "category": "MOT",
+    "title": "Code availability is not enough: schemas for documenting and extending data analysis",
+    "link": "https://arxiv.org/abs/2611.33167"
+  },
+  {
+    "category": "MOT",
+    "title": "Temporal Exposure to Byzantine Vulnerability Under Intermittent Participation in Federated Learning",
+    "link": "https://arxiv.org/abs/2611.33168"
+  },
+  {
+    "category": "MOT",
+    "title": "Geophysics-informed invertible operator network for Bayesian geophysical inversion",
+    "link": "https://arxiv.org/abs/2611.33178"
+  },
+  {
+    "category": "RGPD",
+    "title": "IA en contexte de soins : accompagner le bon usage avec le guide CNIL et HAS",
+    "link": "https://www.cnil.fr/fr/ia-en-soins-guide-has-cnil"
+  },
+  {
+    "category": "RGPD",
+    "title": "Ordre du jour de la séance plénière du 26 novembre 2026",
+    "link": "https://www.cnil.fr/fr/ordre-du-jour-de-la-seance-pleniere-du-26-novembre-2026"
+  },
+  {
+    "category": "RGPD",
+    "title": "Contrôles de la CNIL : une charte pour tout comprendre",
+    "link": "https://www.cnil.fr/fr/controles-de-la-cnil-une-charte-pour-tout-comprendre"
+  },
+  {
+    "category": "RGPD",
+    "title": "Acteurs du secteur de la livraison : comment définir les responsabilités au regard du RGPD ?",
+    "link": "https://www.cnil.fr/fr/acteurs-secteur-livraison-responsabilites"
+  },
+  {
+    "category": "RGPD",
+    "title": "Trophées des classes 2027 - Ensemble, tous protégés sur Internet !",
+    "link": "https://www.cnil.fr/fr/trophees-des-classes-2027"
+  },
+  {
+    "category": "RGPD",
+    "title": "Découvrez les lauréats du concours Trophées des classes 2026 « Comment je protège ma vie privée en ligne ? »",
+    "link": "https://www.cnil.fr/fr/trophees-des-classes-2026-laureats"
+  },
+  {
+    "category": "RGPD",
+    "title": "IA et éducation : une résolution mondiale pour la protection des données",
+    "link": "https://www.cnil.fr/fr/gpa-ia-education"
+  },
+  {
+    "category": "RGPD",
+    "title": "48e Assemblée mondiale pour la protection de la vie privée (GPA)",
+    "link": "https://www.cnil.fr/fr/48e-gpa"
+  },
+  {
+    "category": "RGPD",
+    "title": "Pixels de suivi dans les courriels : la CNIL sollicite un premier retour d’expérience sur sa recommandation",
+    "link": "https://www.cnil.fr/fr/recommandation-pixels-retour-dexperience"
+  },
+  {
+    "category": "RGPD",
+    "title": "Le Groupe VYV et la CNIL publient « La Voix des jeunesses » : une enquête pour éclairer les usages de l’IA conversationnelle",
+    "link": "https://www.cnil.fr/fr/ia-conversationnelle-la-voix-des-jeunesses"
+  },
+  {
+    "category": "RGPD",
+    "title": "Conservation des mots de passe clients en clair : la CNIL prononce une sanction de 5 millions d’euros",
+    "link": "https://www.cnil.fr/fr/conservation-des-mots-de-passe-sanction-5-millions-deuros"
+  },
+  {
+    "category": "RGPD",
+    "title": "La CNIL a prononcé 38 nouvelles sanctions en procédure simplifiée depuis juin 2026",
+    "link": "https://www.cnil.fr/fr/38-sanctions-simplifiees"
+  },
+  {
+    "category": "RGPD",
+    "title": "Ordre du jour de la séance plénière du 12 novembre 2026",
+    "link": "https://www.cnil.fr/fr/ordre-du-jour-de-la-seance-pleniere-du-12-novembre-2026"
+  },
+  {
+    "category": "RGPD",
+    "title": "Actualité du CEPD : adéquation de la Corée du Sud, versions finales des BCR-ST, et action coordonnée sur le recrutement via IA",
+    "link": "https://www.cnil.fr/fr/actualite-du-cepd-adequation-de-la-coree-du-sud-versions-finales-des-bcr-st-et-action-coordonnee-sur"
+  },
+  {
+    "category": "RGPD",
+    "title": "La CNIL sera présente au Salon des maires et des collectivités locales 2026",
+    "link": "https://www.cnil.fr/fr/salon-maires-collectivites-2026"
+  },
+  {
+    "category": "RGPD",
+    "title": "Cybersécurité des collectivités territoriales : la CNIL prononce dix sanctions",
+    "link": "https://www.cnil.fr/fr/sanctions-cybersecurite-collectivites-territoriales"
+  },
+  {
+    "category": "RGPD",
+    "title": "Recherches internes : quelles sont les obligations pour les professionnels de santé ?",
+    "link": "https://www.cnil.fr/fr/recherches-internes-sante-quelles-obligations"
+  },
+  {
+    "category": "RGPD",
+    "title": "Ordre du jour de la séance plénière du 5 novembre 2026",
+    "link": "https://www.cnil.fr/fr/ordre-du-jour-de-la-seance-pleniere-du-5-novembre-2026"
+  },
+  {
+    "category": "RGPD",
+    "title": "Rejeu de session : ces outils qui enregistrent votre activité en ligne",
+    "link": "https://www.cnil.fr/fr/rejeu-de-session-vos-droits"
+  },
+  {
+    "category": "RGPD",
+    "title": "Outils de rejeu de session : la CNIL publie sa recommandation pour guider les acteurs",
+    "link": "https://www.cnil.fr/fr/rejeu-de-session-recommandation"
+  }
+]

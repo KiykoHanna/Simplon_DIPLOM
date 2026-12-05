@@ -11,11 +11,14 @@ class CRUDEvaluationRun(CRUDBase[EvaluationRun]):
         self,
         session: Session,
         experiment_id: int,
+        offset: int = 0,
+        limit: int = 100,
     ) -> list[EvaluationRun]:
         statement = (
             select(EvaluationRun)
             .where(EvaluationRun.experiment_id == experiment_id)
             .order_by(EvaluationRun.created_at.desc())
+            .offset(offset).limit(limit)
         )
         return list(session.scalars(statement).all())
 
@@ -25,6 +28,8 @@ class CRUDEvaluationMetric(CRUDBase[EvaluationMetric]):
         self,
         session: Session,
         evaluation_run_id: int,
+        offset: int = 0,
+        limit: int = 100,
     ) -> list[EvaluationMetric]:
         statement = (
             select(EvaluationMetric)
@@ -32,6 +37,7 @@ class CRUDEvaluationMetric(CRUDBase[EvaluationMetric]):
                 EvaluationMetric.evaluation_run_id == evaluation_run_id
             )
             .order_by(EvaluationMetric.metric_name)
+            .offset(offset).limit(limit)
         )
         return list(session.scalars(statement).all())
 
