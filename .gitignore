@@ -33,3 +33,53 @@ data/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Database backups
+*.dump
+*.sql
+*.bak
+
+# AgentFormer model weights
+veille_technique/C7_BENCHMARK/modeles_sources/agentformer/results/
+veille_technique/C7_BENCHMARK/modeles_sources/agentformer/agentformer_models.zip
+
+# SingularTrajectory
+veille_technique/C7_BENCHMARK/modeles_sources/singulartrajectory/
+
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+*.p
+
+# Generated experiment outputs
+**/output/
+**/outputs/
+**/samples/

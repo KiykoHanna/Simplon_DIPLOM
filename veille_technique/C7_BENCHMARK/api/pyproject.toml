@@ -1,0 +1,19 @@
+
+[project]
+name = "c7-benchmark-api"
+version = "0.1.0"
+description = "API for trajectory prediction benchmarking"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic",
+    "loguru",
+    "pydantic-settings",
+    "httpx",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]

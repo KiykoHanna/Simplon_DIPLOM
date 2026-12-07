@@ -1,0 +1,43 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: diplome-postgres
+    restart: unless-stopped
+    env_file:
+      - ./database/.env
+    ports:
+      - "5433:5432"
+    volumes:
+      - diplome_postgres_data:/var/lib/postgresql/data
+      - ./database/diplome_full_20261205.dump:/backups/diplome_full_20261205.dump:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  
+  database-api:
+    build:
+      context: ./database
+      dockerfile: Dockerfile
+    container_name: diplome-database-api
+    restart: unless-stopped
+    env_file:
+      - ./database/.env
+    environment:
+      DB_HOST: postgres
+      DB_ALLOWED_HOSTS: '["localhost","127.0.0.1","database-api","c7-api"]'
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+
+volumes:
+  diplome_postgres_data:
+    external: true

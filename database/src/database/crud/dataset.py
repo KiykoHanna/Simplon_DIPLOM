@@ -65,13 +65,18 @@ class CRUDAnnotation(CRUDBase[Annotation]):
         self,
         session: Session,
         sequence_id: int,
+        offset: int = 0,
+        limit: int = 100,
     ) -> list[Annotation]:
         statement = (
             select(Annotation)
             .where(Annotation.sequence_id == sequence_id)
-            .order_by(Annotation.frame)
+            .order_by(Annotation.frame, Annotation.track_id)
+            .offset(offset)
+            .limit(limit)
         )
         return list(session.scalars(statement).all())
+
 
 
 dataset = CRUDDataset(Dataset)
